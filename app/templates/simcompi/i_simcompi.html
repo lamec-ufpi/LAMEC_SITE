@@ -56,7 +56,7 @@
                 url_for('static', filename='images/simcompi/simcompi_1/slide/palestrantes-e-organizadores-do-i-simcompi-no-encerramento.jpg'),
                 url_for('static', filename='images/simcompi/simcompi_1/slide/poster-presentation-no-i-simcompi.jpg')
             ] %}
-            <img id="simcompi-1-slider" src="{{ slides[0] }}" data-slides='{{ slides | tojson | safe }}' alt="Sessão de pôsteres" style="margin-bottom: 20px; max-width: 800px; width: 100%; height: 500px; object-fit: cover; border-radius: 8px; transition: opacity 0.3s;">
+            <img id="simcompi-1-slider" src="{{ slides[0] }}" data-slides='{{ slides | tojson | safe }}' alt="Sessão de pôsteres" class="edition-slide">
             
             <button class="slider-btn slider-prev" style="left: 0; color: var(--color-primary);"><i class="fa-solid fa-angle-left"></i></button>
             <button class="slider-btn slider-next" style="right: 0; color: var(--color-primary);"><i class="fa-solid fa-angle-right"></i></button>

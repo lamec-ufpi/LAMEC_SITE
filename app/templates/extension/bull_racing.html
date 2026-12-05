@@ -1,39 +1,139 @@
 {% extends "components/base.html" %}
-{% block title %}LAMEC - Bull Racing{% endblock %}
-
-{% block content %}
-    <header class="simcompi-hero" style="background-image: linear-gradient(rgba(12, 13, 13, 0.7), rgba(40, 1, 21, 0.7)), url('{{ url_for('static', filename='images/backgrounds/bull-banner-horizontal.jpg') }}');">
-        <img src="{{ url_for('static', filename='images/brand/bullracing-logo.png') }}" alt="BULL RACING Logo" class="logo-image" style="max-width: 300px;">
-    </header>
-
-    <section class="simcompi-intro">
-        <p>Bull Racing is the first Formula SAE team in Piauí, formed by students from the Universidade Federal do Piauí (UFPI). The project brings together students from Mechanical Engineering, Electrical Engineering, Materials Engineering, Production Engineering and even Journalism, who work together to develop a high-performance racing car.</p>
-        <br>
-        <p>The team participates annually in the Formula SAE Brazil competition, where they seek to improve their knowledge in automotive engineering, project management and technological innovation. With dedication and a spirit of collaboration, Bull Racing represents Piauí on the national stage, proving that talent and perseverance can take innovation even further.</p>
-        <div class="subscribe-btn-container">
-            <a href="https://instagram.com/bullracing_fsae/" class="btn btn-primary" target="_blank" rel="noopener">Visit the Instagram</a>
-        </div>
-    </section>
-
-    <section class="logos-wrapper">
-        <h2><span>Sponsors and Supporters</span></h2>
-        <h3>Diamond</h3>
-        <div class="logos-container">
-            <img src="{{ url_for('static', filename='images/extension/bull/bosch-logo.png') }}" alt="Bosch">
-        </div>
-        <h3>Gold</h3>
-        <div class="logos-container">
-            <img src="{{ url_for('static', filename='images/extension/bull/dremell-logo.png') }}" alt="Dremel">
-            <img src="{{ url_for('static', filename='images/extension/bull/oig-logo.jpg') }}" alt="One Internet Group">
-            <img src="{{ url_for('static', filename='images/extension/bull/sia-logo.svg') }}" alt="Sia Abrasives">
-        </div>
-        <h3>Silver</h3>
-        <div class="logos-container">
-            <img src="{{ url_for('static', filename='images/extension/bull/vmachado-logo.png') }}" alt="V Machado">
-        </div>
-        <h3>Bronze</h3>
-        <div class="logos-container">
-            <img src="{{ url_for('static', filename='images/extension/bull/autosuprir-logo.jpg') }}" alt="Autosuprir Auto Peças">
-        </div>
-    </section>
+{% macro image_url(path) -%}{{ url_for('static', filename='images/extension/bull/' ~ path) }}{%- endmacro %}
+{% macro photo(image, link) %}
+  <figure class="feature-photo">
+    <img src="{{ image_url(image.img) }}" alt="{{ image.alt }}" width="{{ image.width }}" height="{{ image.height }}" loading="lazy">
+    <figcaption><a href="{{ link.url }}">{{ image.caption }}</a></figcaption>
+  </figure>
+{% endmacro %}
+{% macro slider(items, label, variant='') %}
+  {% if items %}
+    {% set slides = [] %}
+    {% for item in items %}
+      {% set _ = slides.append({'src': image_url(item.img)|string, 'alt': item.alt, 'caption': item.caption}) %}
+    {% endfor %}
+    <figure class="edition-gallery {{ variant }}" aria-label="{{ label }}">
+      <img class="edition-slide" src="{{ slides[0].src }}" alt="{{ slides[0].alt }}" data-slides='{{ slides|tojson }}' loading="lazy">
+      {% if items|length > 1 %}
+      <button class="slider-btn slider-prev" type="button" aria-label="Anterior — {{ label }}">‹</button>
+      <button class="slider-btn slider-next" type="button" aria-label="Próxima — {{ label }}">›</button>
+      {% endif %}
+      <figcaption aria-live="polite">{{ slides[0].caption }}</figcaption>
+    </figure>
+  {% endif %}
+{% endmacro %}
+{% block title %}{{ bull.brand.title }}{% endblock %}
+{% block head_assets %}
+  <meta name="description" content="{{ bull.brand.description }}">
+  <meta name="theme-color" content="#18191c">
+  <link rel="icon" href="{{ image_url(bull.brand.logo) }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=2">
+  <link rel="stylesheet" href="{{ url_for('static', filename='bull-racing.css') }}?v=3">
 {% endblock %}
+{% block navigation %}
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <nav class="navbar navbar-simcompi" id="navbar" aria-label="Navegação principal">
+    <div class="container nav-container">
+      <a class="logo-text" href="#inicio">{{ bull.brand.name }}</a>
+      <button class="mobile-menu-toggle" type="button" aria-controls="navegacao" aria-expanded="false" aria-label="Menu">☰</button>
+      <ul class="nav-links" id="navegacao">
+        {% for item in bull.nav %}<li><a href="#{{ item.anchor }}">{{ item.label }}</a></li>{% endfor %}
+        <li><a class="back-btn" href="{{ url_for('main.index') }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 11 12 3l10 8M5 10v11h5v-7h4v7h5V10"/></svg> LAMEC</a></li>
+      </ul>
+    </div>
+  </nav>
+{% endblock %}
+{% block content %}
+<main id="conteudo">
+  <header class="hero" id="inicio">
+    <img class="banner-photo" src="{{ image_url(bull.hero.image.img) }}" alt="{{ bull.hero.image.alt }}" fetchpriority="high">
+    <div class="container hero-content">
+      <h1><img class="banner-logo" src="{{ url_for('static', filename=bull.brand.banner_logo) }}" alt="{{ bull.brand.name }}"></h1>
+      <p>{{ bull.hero.lead }}</p>
+    </div>
+  </header>
+
+  <section class="container section-block split" id="sobre">
+    <div>
+      <h2 class="section-title">{{ bull.about.title }}</h2>
+      <p>{{ bull.about.lead }}</p><p>{{ bull.about.text }}</p>
+    </div>
+    {{ photo(bull.about.photo, bull.about.link) }}
+  </section>
+
+  <section class="band" id="prototipo">
+    <div class="container section-block split">
+      {{ photo(bull.prototype.photo, bull.prototype.link) }}
+      <div>
+        <h2 class="section-title">{{ bull.prototype.title }}</h2>
+        <p>{{ bull.prototype.text }}</p>
+        <dl class="specs">{% for row in bull.prototype.specs %}<div><dt>{{ row.label }}</dt><dd>{{ row.value }}</dd></div>{% endfor %}</dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="container section-block" id="diretoria">
+    <h2 class="section-title">{{ bull.board.title }}</h2>
+    <ul class="director-grid">
+      {% for person in bull.board.members %}
+      <li><article class="director-card">
+        {% if person.img %}<img class="portrait" src="{{ image_url(person.img) }}" alt="{{ person.name }}" loading="lazy">{% endif %}
+        <p class="director-role">{{ person.role }}</p>
+        <h3>{{ person.name }}</h3>
+        <a class="profile-button" {% if person.profile_url %}href="{{ person.profile_url }}"{% else %}role="link" aria-disabled="true"{% endif %} aria-label="Ver perfil de {{ person.name }}">Ver perfil</a>
+      </article></li>
+      {% endfor %}
+    </ul>
+    <div class="coordination">
+      <h3>{{ bull.board.coordination }}</h3>
+      <ul class="coordinators">{% for name in bull.board.coordinators %}<li>{{ name }}</li>{% endfor %}</ul>
+    </div>
+  </section>
+
+  <section class="band" id="competicao">
+    <div class="container section-block">
+      <h2 class="section-title">{{ bull.competition.title }}</h2>
+      <p>{{ bull.competition.text }}</p>
+      {{ slider(bull.competition.slides, 'Fotos da competição') }}
+      <p class="album-link"><a class="btn btn-primary" href="{{ bull.competition.album.url }}">{{ bull.competition.album.label }}</a></p>
+
+      <section class="archive" id="ficha-2023">
+        <h3 class="section-title">{{ bull.archive.title }}</h3>
+        <div class="split technical">
+          <table aria-label="{{ bull.archive.title }}">
+            {% for group in bull.archive.groups %}
+            <tbody>
+              <tr><th scope="rowgroup" colspan="2">{{ group.title }}</th></tr>
+              {% for row in group.specs %}<tr><th scope="row">{{ row.label }}</th><td>{{ row.value }}</td></tr>{% endfor %}
+            </tbody>
+            {% endfor %}
+          </table>
+          <div>
+            {{ slider(bull.archive.cad, bull.archive.cad_title, 'cad') }}
+            <p class="album-link"><a class="btn btn-primary" href="{{ bull.archive.source.url }}">{{ bull.archive.source.label }}</a></p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <section class="container section-block" id="patrocinadores">
+    <h2 class="section-title">{{ bull.partners.title }}</h2>
+    <dl class="partners">
+      {% for item in bull.partners.institutions %}<div><dt>{{ item.name }}</dt><dd>{{ item.description }}</dd></div>{% endfor %}
+    </dl>
+    <h3>{{ bull.partners.archive_title }}</h3>
+    <ul class="logos-container sponsor-logos">
+      {% for sponsor in bull.partners.logos %}<li>{% if sponsor.url %}<a href="{{ sponsor.url }}">{% endif %}<img src="{{ image_url(sponsor.img) }}" alt="{{ sponsor.name }}" loading="lazy">{% if sponsor.url %}</a>{% endif %}</li>{% endfor %}
+    </ul>
+    <p><a class="citation" href="{{ bull.partners.thanks_link.url }}">{{ bull.partners.thanks }}</a></p>
+  </section>
+
+  <section class="recruitment" id="contato"><div class="container section-block recruit-layout" id="seletiva">
+    <div><h2 class="section-title">{{ bull.recruitment.title }}</h2>
+    <p>{{ bull.recruitment.text }}</p></div>
+    <a class="btn btn-primary" href="{{ bull.recruitment.link.url }}">{{ bull.recruitment.link.label }}</a>
+  </div></section>
+</main>
+{% endblock %}
+{% block site_controls %}<script src="{{ url_for('static', filename='main.js') }}?v=2" defer></script>{% endblock %}

@@ -1,5 +1,5 @@
 from flask import Blueprint, render_template, jsonify
-from ..data.loader import load_publications, load_proceedings_all
+from ..data.loader import load_bull_racing, load_publications, load_proceedings_all
 from flask import Response
 
 bp = Blueprint('main', __name__)
@@ -20,7 +20,7 @@ def publications():
 
 @bp.route('/extension/bull-racing/')
 def bull_racing(): 
-    return render_template('extension/bull_racing.html')
+    return render_template('extension/bull_racing.html', bull=load_bull_racing())
 
 @bp.route('/extension/faisca/')
 def faisca(): 
@@ -44,6 +44,7 @@ def sitemap():
         {'loc': '/publications/', 'changefreq': 'monthly', 'priority': '0.9'},
         {'loc': '/research-team/', 'changefreq': 'monthly', 'priority': '0.8'},
         {'loc': '/alumni/', 'changefreq': 'yearly', 'priority': '0.6'},
+        {'loc': '/extension/bull-racing/', 'changefreq': 'monthly', 'priority': '0.8'},
         {'loc': '/simcompi/', 'changefreq': 'weekly', 'priority': '0.9'},
         {'loc': '/simcompi/submissions/', 'changefreq': 'weekly', 'priority': '0.8'},
         {'loc': '/simcompi/proceedings/', 'changefreq': 'monthly', 'priority': '0.8'},

@@ -18,6 +18,7 @@ def load_memoriam() -> list: return _load_json("team.json").get("in_memoriam", [
 def load_committees() -> dict: return _load_json("event_info.json").get("committees", {})
 def load_publications() -> dict: return _load_json("publications.json")
 def load_event_info() -> dict: return _load_json("event_info.json")
+def load_bull_racing() -> dict: return _load_json("bull_racing.json")
 
 def load_proceedings_all() -> dict:
     volumes = []

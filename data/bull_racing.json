@@ -1,0 +1,375 @@
+{
+  "brand": {
+    "name": "Bull Racing",
+    "subtitle": "Fórmula SAE · UFPI",
+    "logo": "geral/logo.jpg",
+    "title": "Bull Racing | Fórmula SAE UFPI",
+    "description": "Bull Racing, equipe de Fórmula SAE da UFPI. Conheça o projeto BR-02, a equipe e sua trajetória na competição.",
+    "banner_logo": "images/brand/bullracing-logo.png"
+  },
+  "nav": [
+    {
+      "anchor": "sobre",
+      "label": "Equipe"
+    },
+    {
+      "anchor": "prototipo",
+      "label": "Protótipo"
+    },
+    {
+      "anchor": "diretoria",
+      "label": "Diretoria"
+    },
+    {
+      "anchor": "competicao",
+      "label": "Competição"
+    },
+    {
+      "anchor": "patrocinadores",
+      "label": "Patrocinadores"
+    },
+    {
+      "anchor": "contato",
+      "label": "Contato"
+    }
+  ],
+  "hero": {
+    "image": {
+      "img": "geral/oficina.jpg",
+      "alt": "Carro da Bull Racing com estrutura tubular vermelha na oficina",
+      "width": 1440,
+      "height": 1707
+    },
+    "lead": "A única equipe de Fórmula SAE do Piauí."
+  },
+  "about": {
+    "title": "Engenharia feita na UFPI.",
+    "lead": "A Bull Racing é a única equipe de Fórmula SAE do Piauí. Os estudantes da UFPI conduzem o projeto do início ao fim, do desenho em CAD à fabricação, montagem e aos testes do monoposto.",
+    "text": "A equipe levou seu carro à 19ª Fórmula SAE Brasil, em Piracicaba (SP), e apresentou o projeto ao público na Campus Party Piauí 2026.",
+    "link": {
+      "label": "Bull Racing na Campus Party",
+      "url": "https://www.instagram.com/bullracing_fsae/reel/DgH6LbEBTBO/"
+    },
+    "photo": {
+      "img": "geral/equipe-campus-party.jpg",
+      "alt": "Integrantes da Bull Racing reunidos na Campus Party Piauí",
+      "width": 640,
+      "height": 1136,
+      "caption": "Campus Party Piauí · 2026"
+    }
+  },
+  "prototype": {
+    "title": "BR-02",
+    "text": "O novo monoposto está em construção, com testes do motor já divulgados pela equipe.",
+    "specs": [
+      {
+        "label": "Propulsão",
+        "value": "Motor a combustão em testes"
+      },
+      {
+        "label": "Projeto",
+        "value": "Reformulação com foco em reduzir massa e melhorar o desempenho"
+      }
+    ],
+    "link": {
+      "label": "Veja os testes do motor",
+      "url": "https://www.instagram.com/bullracing_fsae/reel/Dees2rzsZlr/"
+    },
+    "photo": {
+      "img": "geral/testes-br02.jpg",
+      "alt": "Integrante da Bull Racing ao lado da estrutura tubular durante o trabalho na oficina",
+      "width": 540,
+      "height": 960,
+      "caption": "Testes do motor · BR-02"
+    }
+  },
+  "board": {
+    "title": "Diretoria",
+    "members": [
+      {
+        "name": "Marcus Vinicios Sousa do Vale",
+        "role": "Capitão",
+        "img": "diretores/marcus-vale.jpeg",
+        "profile_url": null
+      },
+      {
+        "name": "Luiza Simm Santos",
+        "role": "Vice-capitã",
+        "img": "diretores/luiza-simm.jpeg",
+        "profile_url": null
+      },
+      {
+        "name": "Manoel Marques Siqueira",
+        "role": "Powertrain",
+        "img": "diretores/manoel-siqueira.jpeg",
+        "profile_url": null
+      },
+      {
+        "name": "Luís Gustavo Araújo Moura",
+        "role": "Suspensão",
+        "img": "diretores/luis-araujo.jpeg",
+        "profile_url": null
+      },
+      {
+        "name": "Jordan de Moura Fé Silva",
+        "role": "Freios",
+        "img": "diretores/jordan-moura.jpeg",
+        "profile_url": null
+      },
+      {
+        "name": "Yago Lohann Lima Magalhães",
+        "role": "Elétrica",
+        "img": "diretores/yago-lima.jpeg",
+        "profile_url": null
+      },
+      {
+        "name": "Thomaz Ximenes de Aragão",
+        "role": "Marketing",
+        "img": "diretores/thomaz-ximenes.jpeg",
+        "profile_url": null
+      },
+      {
+        "name": "Carlos Eduardo de Carvalho Silva",
+        "role": "Diretoria",
+        "img": "diretores/carlos-eduardo.jpeg",
+        "profile_url": null
+      }
+    ],
+    "coordination": "Coordenação do projeto",
+    "coordinators": [
+      "Prof. Dr. Rômulo Luz Cortez",
+      "Profa. Dra. Simone dos Santos Hoefel"
+    ]
+  },
+  "competition": {
+    "title": "Fórmula SAE Brasil 2023",
+    "text": "Na 19ª edição da competição, a Bull Racing levou a Piracicaba o carro nº 36, construído por estudantes da UFPI. A equipe destacou a chegada do monoposto a São Paulo como um marco para o projeto.",
+    "slides": [
+      {
+        "img": "competicao/fsae-2023-01.webp",
+        "alt": "Integrantes da Bull Racing, seu carro e a bandeira do Piauí em Piracicaba",
+        "width": 1080,
+        "height": 1350,
+        "caption": "A equipe e a bandeira do Piauí em Piracicaba"
+      },
+      {
+        "img": "competicao/fsae-2023-03.webp",
+        "alt": "Integrantes da Bull Racing reunidos com o monoposto no box",
+        "width": 1080,
+        "height": 810,
+        "caption": "Integrantes e monoposto no box"
+      },
+      {
+        "img": "competicao/fsae-2023-05.webp",
+        "alt": "Registro dos bastidores com estudantes trabalhando junto ao carro",
+        "width": 1080,
+        "height": 1920,
+        "caption": "Bastidores da equipe"
+      },
+      {
+        "img": "competicao/fsae-2023-06.webp",
+        "alt": "Foto em preto e branco do monoposto e seus pneus",
+        "width": 1080,
+        "height": 1920,
+        "caption": "O monoposto em detalhe"
+      },
+      {
+        "img": "competicao/fsae-2023-07.webp",
+        "alt": "Integrantes da Bull Racing junto ao estande na competição",
+        "width": 1080,
+        "height": 1920,
+        "caption": "A equipe no estande"
+      },
+      {
+        "img": "competicao/fsae-2023-08.webp",
+        "alt": "Vista do circuito do Esporte Clube Piracicabano de Automobilismo",
+        "width": 1080,
+        "height": 1920,
+        "caption": "O circuito no ECPA"
+      },
+      {
+        "img": "competicao/fsae-2023-02.webp",
+        "alt": "A equipe reunida em área aberta atrás do monoposto",
+        "width": 1080,
+        "height": 1350,
+        "caption": "Foto oficial da equipe"
+      },
+      {
+        "img": "competicao/fsae-2023-04.webp",
+        "alt": "Grupo de estudantes posa ao redor do carro sob a tenda da competição",
+        "width": 1080,
+        "height": 810,
+        "caption": "A Bull Racing reunida no box"
+      }
+    ],
+    "album": {
+      "label": "Ver mais",
+      "url": "https://www.instagram.com/bullracing_fsae/p/CvkwPjZvXqe/"
+    }
+  },
+  "archive": {
+    "title": "Ficha técnica do carro nº 36",
+    "source": {
+      "label": "Abrir a Revista de Equipes 2023",
+      "url": "https://www.scribd.com/document/665355356/FSAE-2023-REVISTA"
+    },
+    "groups": [
+      {
+        "title": "Motor e transmissão",
+        "specs": [
+          {
+            "label": "Motor",
+            "value": "XT660"
+          },
+          {
+            "label": "Combustível",
+            "value": "Gasolina"
+          },
+          {
+            "label": "Arrefecimento",
+            "value": "Radiador do Chevrolet Corsa"
+          },
+          {
+            "label": "Transmissão",
+            "value": "Pinhão original da XT660, coroa de 46 dentes e diferencial aberto do Gol G4"
+          },
+          {
+            "label": "Eletrônica",
+            "value": "ECU FuelTech 450"
+          }
+        ]
+      },
+      {
+        "title": "Suspensão e rodagem",
+        "specs": [
+          {
+            "label": "Suspensão",
+            "value": "Braços sobrepostos de comprimentos diferentes (SLA), acionamento direto e molas de compressão"
+          },
+          {
+            "label": "Freios",
+            "value": "Cilindro-mestre Wilwood e pinças da Twister e da Yes"
+          },
+          {
+            "label": "Pneus",
+            "value": "P185/70 R14"
+          },
+          {
+            "label": "Rodas",
+            "value": "Aro 14"
+          }
+        ]
+      },
+      {
+        "title": "Dimensões e massa",
+        "specs": [
+          {
+            "label": "Bitola dianteira",
+            "value": "1.400 mm"
+          },
+          {
+            "label": "Bitola traseira",
+            "value": "1.300 mm"
+          },
+          {
+            "label": "Entre-eixos",
+            "value": "1.580 mm"
+          },
+          {
+            "label": "Massa",
+            "value": "340 kg"
+          },
+          {
+            "label": "Comprimento, largura e altura totais",
+            "value": "Sem valores na revista"
+          }
+        ]
+      }
+    ],
+    "cad_title": "Desenhos CAD publicados na revista",
+    "cad": [
+      {
+        "img": "competicao/cad-2023-frontal.png",
+        "alt": "Desenho CAD frontal do carro nº 36, com as rodas e o arco de proteção",
+        "width": 368,
+        "height": 326,
+        "caption": "Vista frontal"
+      },
+      {
+        "img": "competicao/cad-2023-lateral.png",
+        "alt": "Desenho CAD de perfil do monoposto nº 36",
+        "width": 518,
+        "height": 262,
+        "caption": "Vista lateral"
+      },
+      {
+        "img": "competicao/cad-2023-perspectiva.png",
+        "alt": "Desenho CAD do monoposto nº 36 em perspectiva",
+        "width": 496,
+        "height": 312,
+        "caption": "Perspectiva"
+      }
+    ]
+  },
+  "partners": {
+    "title": "Parcerias e apoios",
+    "institutions": [
+      {
+        "name": "UFPI",
+        "description": "Universidade Federal do Piauí"
+      },
+      {
+        "name": "CT",
+        "description": "Centro de Tecnologia da UFPI"
+      },
+      {
+        "name": "CAEM",
+        "description": "Centro Acadêmico de Engenharia Mecânica"
+      },
+      {
+        "name": "LAMEC",
+        "description": "Laboratório de Métodos de Modelagem Computacional da UFPI"
+      }
+    ],
+    "contact": {
+      "label": "Converse com a equipe sobre patrocínio",
+      "url": "https://www.instagram.com/bullracing_fsae/"
+    },
+    "archive_title": "Patrocinadores e apoiadores de 2023",
+    "logos": [
+      {
+        "img": "patrocinadores/one-internet-group.png",
+        "name": "One Internet Group"
+      },
+      {
+        "img": "patrocinadores/autosuprir.png",
+        "name": "Autosuprir"
+      },
+      {
+        "img": "patrocinadores/sia-abrasives.png",
+        "name": "sia Abrasives"
+      },
+      {
+        "img": "patrocinadores/dremel.png",
+        "name": "Dremel"
+      },
+      {
+        "img": "patrocinadores/v-machado.png",
+        "name": "V. Machado Pneus"
+      }
+    ],
+    "thanks": "A equipe também agradeceu a Fernandin e à P. Abreu Cutelaria naquela edição.",
+    "thanks_link": {
+      "label": "Veja os agradecimentos",
+      "url": "https://www.instagram.com/bullracing_fsae/reel/Cvctq32NovU/"
+    }
+  },
+  "recruitment": {
+    "title": "Faça parte da Bull.",
+    "text": "A seletiva 2026.1 já divulgou seus novos integrantes. Acompanhe o perfil da equipe para saber quando abrem as próximas inscrições.",
+    "link": {
+      "label": "Entrar em contato",
+      "url": "https://www.instagram.com/bullracing_fsae/"
+    }
+  }
+}

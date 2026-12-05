@@ -137,6 +137,7 @@ a { color: inherit; text-decoration: none; }
 .slider-btn:hover { color: #ffffff; }
 .slider-prev { left: 20px; }
 .slider-next { right: 20px; }
+.edition-slide { display: inline-block; margin-bottom: 20px; max-width: 800px; width: 100%; height: min(500px, 65vw); object-fit: cover; border-radius: var(--border-radius); transition: opacity var(--transition-speed); }
 
 /* About Hero */
 .about-hero { position: relative; width: 100%; height: 60vh; min-height: 600px; background-color: #ccc; background-image: url('images/backgrounds/home/home-horizontal-banner-1.jpg'); background-size: cover; background-position: center; display: flex; align-items: center; justify-content: flex-end; transition: background-image 0.5s ease-in-out; }

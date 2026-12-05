@@ -44,8 +44,19 @@ document.addEventListener('DOMContentLoaded', () => {
     const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
     const navLinks = document.querySelector('.nav-links');
     if (mobileMenuToggle && navLinks) {
-        mobileMenuToggle.addEventListener('click', () => {
-            navLinks.classList.toggle('show');
+        const setMenuOpen = (open) => {
+            navLinks.classList.toggle('show', open);
+            mobileMenuToggle.setAttribute('aria-expanded', String(open));
+        };
+        mobileMenuToggle.addEventListener('click', () => setMenuOpen(!navLinks.classList.contains('show')));
+        navLinks.addEventListener('click', (event) => {
+            if (event.target.closest('a[href^="#"]:not([href="#"])')) setMenuOpen(false);
+        });
+        navbar?.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && navLinks.classList.contains('show')) {
+                setMenuOpen(false);
+                mobileMenuToggle.focus();
+            }
         });
     }
 
@@ -89,17 +100,26 @@ document.addEventListener('DOMContentLoaded', () => {
             let currentSlide = 0;
             const isImgTag = sliderElement.tagName.toLowerCase() === 'img';
             
-            // Define imagem inicial
-            if (isImgTag) sliderElement.src = images[0];
-            else sliderElement.style.backgroundImage = `url('${images[0]}')`;
+            const parent = sliderElement.parentElement;
+            const caption = parent.querySelector('figcaption');
+            const showSlide = () => {
+                const slide = images[currentSlide];
+                const src = typeof slide === 'string' ? slide : slide.src;
+                if (isImgTag) {
+                    sliderElement.src = src;
+                    if (typeof slide !== 'string') sliderElement.alt = slide.alt;
+                } else {
+                    sliderElement.style.backgroundImage = `url('${src}')`;
+                }
+                if (caption) caption.textContent = slide.caption || '';
+            };
+            showSlide();
 
             const changeSlide = (direction) => {
                 currentSlide = (currentSlide + direction + images.length) % images.length;
-                if (isImgTag) sliderElement.src = images[currentSlide];
-                else sliderElement.style.backgroundImage = `url('${images[currentSlide]}')`;
+                showSlide();
             };
 
-            const parent = sliderElement.parentElement;
             parent.querySelector('.slider-prev')?.addEventListener('click', () => changeSlide(-1));
             parent.querySelector('.slider-next')?.addEventListener('click', () => changeSlide(1));
         } catch (e) {

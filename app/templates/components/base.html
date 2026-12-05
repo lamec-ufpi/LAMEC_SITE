@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}LAMEC{% endblock %}</title>
+    {% block head_assets %}
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
     <link rel="icon" href="{{ url_for('static', filename='images/brand/camaleao-solo.png') }}">
@@ -15,19 +16,22 @@
             proceedingsApiUrl: "{{ url_for('main.proceedings_api') }}"
         };
     </script>
+    {% endblock %}
 </head>
 <body>
-    {% include "components/navbar.html" %}
+    {% block navigation %}{% include "components/navbar.html" %}{% endblock %}
 
     {% block content %}{% endblock %}
 
     {% include "components/footer.html" %}
 
+    {% block site_controls %}
     <a href="#" id="backToTop" class="back-to-top-float" aria-label="Voltar ao topo">
         <i class="fa-solid fa-chevron-up"></i>
     </a>
 
     <script src="{{ url_for('static', filename='main.js') }}"></script>
+    {% endblock %}
     {% block extra_js %}{% endblock %}
 </body>
 </html>

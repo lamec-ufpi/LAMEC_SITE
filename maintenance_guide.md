@@ -84,6 +84,23 @@ Se você quiser alterar textos estruturais da página, adicionar novos parágraf
 Primeiro, salve o arquivo da imagem na pasta `static/images/` (ou em uma subpasta específica lá dentro). Depois, adicione o código abaixo no seu HTML para que o Flask encontre a imagem corretamente:
 ```html
 <img src="{{ url_for('static', filename='images/nome-da-sua-imagem.jpg') }}" alt="Descrição da imagem" class="img-fluid">
+```
 
 **Inserir links**
 <a href="[https://site-externo.com.br](https://site-externo.com.br)" target="_blank">Texto clicável aqui</a>
+
+## 5. Atualizar a Bull Racing
+
+A página de extensão fica em `/extension/bull-racing/`. Edite o conteúdo em `data/bull_racing.json`. A ordem de cada lista determina a ordem na página.
+
+| Conteúdo | Onde editar | Como atualizar |
+| --- | --- | --- |
+| Diretoria e coordenação | `board.members` e `board.coordinators` | Em cada cartão, preencha `name`, `role` e `img`. Preencha `profile_url` com um link direto do Lattes ou LinkedIn. O botão “Ver perfil” fica inativo enquanto o valor for `null`. |
+| Competição | `competition.slides` e `competition.album` | Para cada slide, informe `img`, descrição visual em `alt`, legenda em `caption` e as dimensões originais em pixels em `width` e `height`. Defina em `album.url` o destino do botão “Ver mais”. |
+| Patrocínio e apoio | `partners` | Atualize os créditos atuais em `institutions`. A lista `logos` pertence à edição identificada em `archive_title`. Cada marca tem `name`, `img` e, opcionalmente, `url`. |
+| Protótipos | `prototype` e `archive` | Edite o carro em desenvolvimento em `prototype.specs`. A ficha histórica usa `archive.groups`, com linhas `label` e `value`. Atualize as vistas em `cad` e a revista em `source`. |
+| Textos e contato | `brand`, `hero`, `about` e `recruitment` | Edite os textos, legendas e destinos dos botões. Mantenha os valores de `nav[].anchor` associados aos IDs das seções do template. |
+
+Para as imagens, siga a [seção 4.1](#41-editando-páginas-estáticas-ex-sobre-apresentação-extensão). A pasta desta página é `static/images/extension/bull/`. No JSON, escreva apenas o caminho dentro dela, como `diretores/luiza-simm.jpeg` ou `competicao/fsae-2023-01.webp`. O nome e a extensão devem corresponder ao arquivo, inclusive nas maiúsculas.
+
+Para compilar, testar e abrir a prévia, consulte [Desenvolvimento Local no README](README.md#-desenvolvimento-local). O fluxo de publicação está descrito em [Arquitetura](README.md#-arquitetura).

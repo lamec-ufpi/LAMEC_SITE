@@ -16,6 +16,7 @@ freezer = Freezer(app)
 
 @freezer.register_generator
 def dynamic_routes():
+    yield 'main.bull_racing', {}
     # Injeta a geração de URLs dinâmicas para os Anais (Volumes)
     from app.data.loader import load_proceedings_all
     from app.config import EVENT
