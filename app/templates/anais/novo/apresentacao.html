@@ -1,10 +1,9 @@
-{% extends "components/layout.html" %}
-{% block title %}LAMEC - Apresentação (Anais){% endblock %}
+{% extends "anais/novo/layout.html" %}
+{% from "components/macros.html" import ico %}
+{% block title %}Anais do SIMCOMPI - Apresentação{% endblock %}
 
 {% block proceedings_content %}
-    <div class="text-content">
-        <a href="{{ url_for('proceedings.proceedings_index') }}" class="btn btn-outline" style="margin-bottom: 20px;">Voltar aos anais do evento</a>
-        <h1>Apresentação</h1>
+    <div class="d2 lado"><h1>Apresentação</h1><div class="texto p18">
         
         <h2>Sobre os Anais do Simpósio de Modelagem Computacional em Ciência e Tecnologia do Piauí (SIMCOMPI)</h2>
         <p>Os Anais do Simpósio de Modelagem Computacional em Ciência e Tecnologia do Piauí (SIMCOMPI) consistem na publicação científica oficial do evento, organizado pelo Laboratório de Métodos de Modelagem Computacional (LAMEC) da Universidade Federal do Piauí (UFPI). A publicação é dedicada à divulgação de pesquisas acadêmicas e tecnológicas de alta qualidade relacionadas à aplicação de modelos computacionais.</p>
@@ -53,19 +52,11 @@
 
         <h2>Normas e Contato</h2>
         <p>Para submeter seu artigo ou falar com a organização do evento, acesse as páginas oficiais do SIMCOMPI:</p>
-        <div class="action-links">
-            <a href="{{ url_for('proceedings.normas') }}" class="btn btn-outline"><i class="fa-solid fa-file-arrow-up"></i> Diretrizes para Submissão</a>
-            <a href="{{ url_for('proceedings.contato_anais') }}" class="btn btn-outline"><i class="fa-solid fa-envelope"></i> Entre em Contato</a>
+        <div class="acoes">
+            <a href="{{ url_for('proceedings.normas') }}" class="bt">Diretrizes para submissão {{ ico() }}</a>
+            <a href="{{ url_for('proceedings.contato_anais') }}" class="bt">Entre em contato {{ ico() }}</a>
         </div>
 
-        <div class="info-box">
-            <h3><i class="fa-solid fa-circle-info"></i> Informações Importantes</h3>
-            <ul>
-                <li><strong>Periodicidade:</strong> Bienal</li>
-                <li><strong>Idiomas aceitos:</strong> Português, Inglês</li>
-                <li><strong>ISSN:</strong> 3086-7940</li>
-                <li><strong>Instituição Responsável:</strong> Laboratório de Métodos de Modelagem Computacional (LAMEC)</li>
-            </ul>
-        </div>
+        <h2>Informações importantes</h2><dl class="t"><div><dt>Periodicidade</dt><dd>Bienal</dd></div><div><dt>Idiomas aceitos</dt><dd>Português, Inglês</dd></div><div><dt>ISSN</dt><dd>3086-7940</dd></div><div><dt>Instituição responsável</dt><dd>Laboratório de Métodos de Modelagem Computacional (LAMEC)</dd></div></dl></div>
     </div>
 {% endblock %}

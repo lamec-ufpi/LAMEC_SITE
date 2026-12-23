@@ -1,56 +1,12 @@
 {% extends "components/base.html" %}
-{% block title %}LAMEC - About{% endblock %}
-
+{% from "components/macros.html" import ico, foto %}
+{% block title %}LAMEC - {{ t('Sobre', 'About') }}{% endblock %}
+{% block desc %}{{ t('O que é o LAMEC da UFPI: missão, linhas de pesquisa, parcerias e como entrar no laboratório.', 'What LAMEC at UFPI is: mission, research areas, partnerships and how to join the lab.') }}{% endblock %}
 {% block content %}
-    {% set slides = [
-        url_for('static', filename='images/backgrounds/about/horizontal-banner-lamec-foto.jpeg'),
-        url_for('static', filename='images/backgrounds/about/horizontal-banner-lamec-foto-2.jpeg')
-    ] %}
-    <header class="about-hero" id="about-slider" data-slides='{{ slides | tojson | safe }}' style="transition: background-image 0.5s ease-in-out;">
-        <button class="slider-btn slider-prev" aria-label="Previous slide"><i class="fa-solid fa-angle-left"></i></button>
-        <button class="slider-btn slider-next" aria-label="Next slide"><i class="fa-solid fa-angle-right"></i></button>
-
-        <div class="hero-text-box">
-            <h1>About LAMEC</h1>
-            <p>Computer Modeling Methods Laboratory (LAMEC) is a research laboratory at UFPI.</p>
-            <p>The team develops projects and activities on real engineering problems using tools such as computational modeling, structural analysis, numerical simulations, and the development of innovative solutions.</p>
-            <p>LAMEC's mission goes far beyond technical training. The lab is also a space for personal growth, autonomy building, and the development of a scientific and critical mindset.</p>
-        </div>
-    </header>
-
-    <main class="container about-content">
-        <div style="text-align: center; margin-bottom: 60px;">
-            <img src="{{ url_for('static', filename='images/brand/lamec-logo.png') }}" alt="LAMEC Logo" style="width: 100%; max-width: 400px">
-            <h2 style="color: var(--color-primary); font-size: 2rem; margin-bottom: 10px;">Laboratório de Métodos de Modelagem Computacional (LAMEC)</h2>
-            <p style="font-size: 1.1rem; color: var(--color-primary); margin-bottom: 15px;"><b>Federal University of Piauí (UFPI) &bull; Teresina, Brazil</b></p>
-            <p class="about-text" style="text-align: center; max-width: 850px; margin: 0 auto 25px auto;">Advancing research by analyzing and solving complex engineering problems, with an emphasis on computational modeling and simulation applied to the railway and offshore industries.</p>
-            <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
-                <a href="https://www.researchgate.net/lab/LaMeC-lamec-ufpicom-Simone-dos-Santos" target="_blank" rel="noopener">
-                    <img src="https://img.shields.io/badge/ResearchGate-LaMeC%20Lab-00ccb1?style=for-the-badge&logo=researchgate&logoColor=white" alt="ResearchGate" style="border-radius: 4px;">
-                </a>
-                <a href="https://instagram.com/lamec.ufpi" target="_blank" rel="noopener">
-                    <img src="https://img.shields.io/badge/@lamec.ufpi-E4405F?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram" style="border-radius: 4px;">
-                </a>
-            </div>
-        </div>
-        <div class="section-title-highlight first">KNOWLEDGE<br>BUILDING</div>
-        <p class="about-text"><em>LAMEC</em> is dedicated to the construction and dissemination of knowledge through applied research. The laboratory promotes an environment of continuous learning, encouraging the exchange of ideas between students and researchers, participation in scientific conferences and the publication of scientific articles. In addition, <em>LAMEC</em> values interdisciplinary collaboration, connecting computational modeling to various areas of engineering and applied sciences. The development of academic and industrial projects reinforces the laboratory's commitment to innovation and technological advancement, preparing members for complex challenges in research and the job market.</p>
-        <div class="section-title-highlight">RESEARCH<br>TOPICS</div>
-        <ul class="about-list">
-            <li><strong>Multiphysics modeling</strong> – Analysis involving fluid and structural behavior simultaneously.</li>
-            <li><strong>Topological optimization</strong> – Development of algorithms to optimize material geometries and properties.</li>
-            <li><strong>Slope stability</strong> – Computational analysis and assessment of soil and rock mass behavior to prevent failures.</li>
-            <li><strong>Vibrations and metamaterials</strong> – Study and design of periodic structures for vibration attenuation and wave control.</li>
-            <li><strong>Numerical modeling of elastomers</strong> – Computational simulation of the mechanical behavior of hyperelastic and rubber-like materials.</li>
-        </ul>
-        <p class="about-text"><em>LAMEC</em> stands out for its use of cutting-edge computational methods to solve challenging engineering problems, contributing to the advancement of knowledge and the development of new technologies.</p>
-        <div class="section-title-highlight">ADMISSION</div>
-        <p class="about-text">At <em>LAMEC</em>, we believe that passion and perseverance are the key factors for success in research. Unlike traditional selection processes, we do not consider academic performance indexes (IRA) or grades as admission criteria. Instead, we look for students who are truly motivated, curious, and willing to dedicate themselves to the challenges of computational modeling. We value individuals who are eager to learn, experiment, and push the boundaries of knowledge. Research requires resilience, critical thinking, and the ability to persist through complex problems.</p>
-        <div class="section-title-highlight">COLLABORATION</div>
-        <p class="about-text"><em>LAMEC</em> maintains a network of strategic collaborations with leading researchers and laboratories, strengthening its presence in the academic and industrial scenarios. The laboratory has partnerships with professors and research leaders from <em>USP, UNICAMP, UnB, and UFSM, among others</em>.</p>
-        <p class="about-text"><em>LAMEC</em> is open to collaborations with professors, researchers, companies, and sponsors interested in advancing computational modeling in engineering. We believe that strong partnerships drive innovation, and we welcome opportunities for joint research projects, knowledge exchange, and industry applications.</p>
-        <div class="contact-action">
-            <a href="{{ url_for('main.index') }}#contact" class="btn btn-primary">CONTACT</a>
-        </div>
-    </main>
+<section class="cb"><div class="w"><h1>{{ t('Um laboratório de pesquisa que também é escola', 'A research lab that is also a school') }}</h1><p>{{ t('O LAMEC é vinculado ao Centro de Tecnologia da UFPI, em Teresina. Resolve problemas reais de engenharia com modelagem computacional, análise estrutural e simulação numérica.', 'LAMEC is part of the UFPI Technology Center in Teresina, Brazil. It solves real engineering problems with computational modeling, structural analysis and numerical simulation.') }}</p></div></section>
+<div>{{ foto('images/backgrounds/home2.jpg', t('Estudantes reunidos em torno de um computador no laboratório', 'Students gathered around a computer in the lab'), sizes='100vw', lazy=False, prop='style="width:100%;height:clamp(300px,48vw,680px);object-fit:cover;object-position:50% 30%"') }}</div>
+<section class="b claro"><div class="w d2"><h2>{{ t('Construção do conhecimento', 'Knowledge building') }}</h2><div class="texto"><p>{{ t('O LAMEC se dedica a construir e divulgar conhecimento por meio de pesquisa aplicada. Estudantes e pesquisadores trocam ideias, participam de congressos e publicam artigos.', 'LAMEC builds and shares knowledge through applied research. Students and researchers exchange ideas, attend conferences and publish papers.') }}</p><p>{{ t('A missão é dar aos graduandos uma base científica e técnica sólida e estimular pensamento crítico, autonomia intelectual e contato com pesquisa de alto nível. O laboratório também é um espaço de crescimento pessoal.', 'The mission is to give undergraduates a solid scientific and technical foundation and to encourage critical thinking, intellectual autonomy and contact with high-level research. The lab is also a place for personal growth.') }}</p><p>{{ t('Projetos acadêmicos e industriais conectam a modelagem computacional a várias áreas da engenharia e preparam os membros para desafios na pesquisa e no mercado de trabalho.', 'Academic and industrial projects connect computational modeling to many areas of engineering and prepare members for challenges in research and in the job market.') }}</p><div class="acoes"><a class="lk" href="https://www.researchgate.net/lab/LaMeC-lamec-ufpicom-Simone-dos-Santos">ResearchGate {{ ico() }}</a><a class="lk" href="https://instagram.com/lamec.ufpi">Instagram {{ ico() }}</a><a class="lk" href="{{ url_for('main.index') }}#pesquisa">{{ t('Linhas de pesquisa', 'Research areas') }} {{ ico() }}</a></div></div></div></section>
+<section class="b curto fundo2" id="linhas"><div class="w"><h2>{{ t('O que pesquisamos', 'What we research') }}</h2><ul class="lps">{% for l in linhas %}<li><h3>{{ l.nome }}</h3><div>{% for p in l.descricao %}<p>{{ p }}</p>{% endfor %}</div></li>{% endfor %}</ul><div class="acoes" style="margin-top:34px"><a class="bt" href="{{ url_for('main.index') }}#pesquisa">{{ t('Ver as simulações', 'See the simulations') }} {{ ico() }}</a></div></div></section>
+<section class="b forte" id="admissao"><div class="w d2"><div><h2>{{ t('Para entrar, contam a paixão e a persistência', 'Passion and persistence are what get you in') }}</h2><div class="acoes" style="margin-top:30px"><a class="bt p" href="mailto:lamec@ufpi.edu.br?subject=Quero%20participar%20do%20LAMEC">{{ t('Escrever para o LAMEC', 'Write to LAMEC') }} {{ ico() }}</a></div></div><div class="texto p18"><p>{{ t('O LAMEC não usa IRA nem notas como critério de seleção. Procura estudantes motivados e curiosos, dispostos a se dedicar aos desafios da modelagem computacional.', 'LAMEC does not use grades or academic indexes as selection criteria. It looks for motivated, curious students who are willing to take on the challenges of computational modeling.') }}</p><p>{{ t('Pesquisa exige resiliência, pensamento crítico e capacidade de insistir em problemas difíceis. Quem tem vontade de aprender, experimentar e ir além do que já se sabe é bem-vindo.', 'Research takes resilience, critical thinking and the ability to persist through hard problems. Anyone eager to learn, experiment and go beyond what is known is welcome.') }}</p><p>{{ t('E-mail', 'Email') }}: lamec@ufpi.edu.br</p></div></div></section>
+<section class="b"><div class="w d2 meio"><div class="fig">{{ foto('images/backgrounds/home3.jpg', t('Pesquisadores conversam no campus durante o II SIMCOMPI', 'Researchers talking on campus during the second SIMCOMPI'), sizes='(max-width:800px) 92vw, 600px') }}</div><div class="texto"><h2 style="font-size:clamp(31px,3.7vw,50px)">{{ t('Colaboração', 'Collaboration') }}</h2><p>{{ t('O laboratório tem parcerias com professores e líderes de pesquisa da USP, UNICAMP, UnB e UFSM, entre outras universidades.', 'The lab works with professors and research leaders at USP, UNICAMP, UnB and UFSM, among other universities.') }}</p><p>{{ t('Professores, pesquisadores, empresas e patrocinadores interessados em modelagem computacional podem propor projetos conjuntos, troca de conhecimento e aplicações na indústria.', 'Professors, researchers, companies and sponsors interested in computational modeling can propose joint projects, knowledge exchange and industrial applications.') }}</p><div class="acoes"><a class="bt" href="{{ url_for('main.index') }}#contact">{{ t('Propor uma parceria', 'Propose a partnership') }} {{ ico() }}</a></div></div></div></section>
 {% endblock %}

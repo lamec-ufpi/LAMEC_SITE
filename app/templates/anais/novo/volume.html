@@ -1,0 +1,8 @@
+{% extends "anais/novo/layout.html" %}
+{% from "components/macros.html" import ico, foto, artigo %}
+{% block title %}{{ volume.title }}{% endblock %}
+{% block proceedings_content %}
+<h1 style="font-size:clamp(28px,3.4vw,46px);max-width:22em;margin-bottom:clamp(30px,4vw,56px)">{{ volume.title }}</h1>
+<div class="vo"><aside>{% if volume.cover_img %}{{ foto(volume.cover_img, 'Capa do volume', sizes='260px', lazy=False) }}{% endif %}{% if volume.full_pdf_link %}<a class="bt p" href="{{ url_for('static', filename=volume.full_pdf_link) }}" target="_blank" rel="noopener">Volume completo, PDF {{ ico('b') }}</a>{% endif %}<a class="bt" href="{{ url_for('proceedings.arquivo') }}">Todos os volumes {{ ico() }}</a></aside>
+<div>{% for c in volume.categories %}<h2>{{ c.name }}</h2><ul class="ar sem">{% for a in c.articles %}{{ artigo(a) }}{% endfor %}</ul>{% else %}<p class="aviso">Os anais deste volume serão disponibilizados após o fim do evento.</p>{% endfor %}</div></div>
+{% endblock %}

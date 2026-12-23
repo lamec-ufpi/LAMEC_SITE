@@ -1,68 +1,12 @@
-{% extends "components/base.html" %}
-{% block title %}LAMEC - SIMCOMPI Submissions{% endblock %}
-
+{% extends "simcompi/_base.html" %}
+{% from "components/macros.html" import ico %}
+{% block title %}SIMCOMPI - {{ t('Submissões', 'Submissions') }}{% endblock %}
+{% block desc %}{{ t('Prazos, modelos em Word e LaTeX e formulários do III SIMCOMPI e da III Feira de Extensão.', 'Deadlines, Word and LaTeX templates and forms for the III SIMCOMPI and the third Outreach Fair.') }}{% endblock %}
 {% block content %}
-    {% include "components/_event_hero.html" %}
-
-    <section class="important-dates container">
-        <h2 class="section-title">Datas importantes</h2>
-        <ul class="dates-list">
-            <li>Prazo para submissão de resumo: <strong>{{ event_info.dates.abstract_deadline }}</strong></li>
-            <li>Aceite dos resumos: <strong>{{ event_info.dates.abstract_acceptance }}</strong></li>
-            <li>Abertura da submissão de artigo completo: <strong>{{ event_info.dates.full_paper_open }}</strong></li>
-            <li>Prazo para submissão de artigo completo: <strong>{{ event_info.dates.full_paper_deadline }}</strong></li>
-            <li>Aceite dos artigos completos: <strong>{{ event_info.dates.full_paper_acceptance }}</strong></li>
-            <li>Prazo para submissão da versão revisada: <strong>{{ event_info.dates.revised_version }}</strong></li>
-            <li>Simpósio: <strong>{{ event_info.dates.symposium }}</strong></li>
-        </ul>
-
-        <h2 class="section-title">Datas importantes para a III Feira de Extensão</h2>
-        <ul class="dates-list">
-            <li>Abertura das Inscrições das equipes: <strong>13/10/2026</strong></li>
-            <li>Prazo para Inscrição: <strong>31/10/2026</strong></li>
-        </ul>
-    </section>
-
-    <section class="bg-light-blue submission-section" id="guidelines" style="padding-bottom: 60px;">
-        <div id="even3-widget-submission" class="even3-embed-container" height="auto"></div>
-        <script src="https://www.even3.com.br/widget/js?e={{ event.even3_slug }}&t=submission&lang=pt"></script>
-        
-        <div class="container" style="text-align: center; margin-top: 40px;">
-            <a href="{{ url_for('proceedings.proceedings_index') }}" class="btn btn-primary" style="margin-bottom: 40px;">Ver anais do evento</a>
-            
-            <div style="text-align: left; background: white; padding: 30px; border-radius: 8px;">
-                <h2 class="section-title-highlight">Full Paper III SIMCOMPI</h2>
-                <p style="margin-bottom: 20px;">Acesse a página exclusiva de normas dos anais para obter os modelos obrigatórios (LaTeX e Word) e as regras de formatação completas.</p>
-                <a href="{{ url_for('proceedings.normas') }}" class="btn btn-outline" style="margin-bottom: 20px;">Ver Normas de Submissão Completas</a>
-                
-                <div class="resources-section" style="padding: 20px 0 0 0; background: transparent; border-top: 1px solid #eee; margin-top: 10px;">
-                    <div class="resource-block">
-                        <h3 style="color: var(--color-primary); font-size: 1.4rem; margin-bottom: 8px;">Pacote de Templates (Word e LaTeX)</h3>
-                        <p>Baixe o pacote completo contendo as diretrizes de formatação e os templates oficiais para submissão no evento.</p>
-                        <a href="{{ url_for('static', filename='simcompi-templates/TEMPLATES_SIMCOMPI27.zip') }}" class="btn btn-outline" style="margin-top: 10px;" download>
-                            <i class="fa-solid fa-download"></i> Baixar Pacote Completo (.zip)
-                        </a>
-                    </div>                
-                </div>
-            </div>
-
-            <div style="text-align: left; background: white; padding: 30px; border-radius: 8px; margin-top: 30px;">
-                <h2 class="section-title-highlight">II Feira de Extensão do SIMCOMPI</h2>
-                <p style="margin-bottom: 20px;">Acesse a página (Google Forms) para inscrição:</p>
-                <a href="https://forms.gle/RDiUhAi4eT7bHH9E7" target="_blank" rel="noopener" class="btn btn-outline" style="margin-bottom: 20px;">Acessar o Formulário</a>
-            
-                <div class="resources-section" style="padding: 20px 0 0 0; background: transparent; border-top: 1px solid #eee; margin-top: 10px;">
-                    <div class="resource-block">
-                        <h3 style="color: var(--color-primary); font-size: 1.4rem; margin-bottom: 8px;">Edital de participação</h3>
-                        <p>Baixe o Edital de participação e confira as diretrizes para inscrição e participação.</p>
-                        <!-- Note que mudei o filename para o nome do PDF do edital -->
-                        <a href="{{ url_for('static', filename='simcompi-templates/EDITAL_FEIRA_EXTENSAO27.pdf') }}" class="btn btn-outline" style="margin-top: 10px;" download>
-                            <i class="fa-solid fa-download"></i> Baixar o Edital (.pdf)
-                        </a>
-                    </div>                
-                </div>
-            </div>
-
-        </div>
-    </section>
+<section class="cb"><canvas data-contornos aria-hidden="true"></canvas><div class="w"><h1>{{ t('Submissões', 'Submissions') }}</h1><p>{{ t('Prazos, modelos e formulários do', 'Deadlines, templates and forms for the') }} {{ event.edition }} {{ t('SIMCOMPI e da Feira de Extensão.', 'SIMCOMPI and the Outreach Fair.') }}</p></div></section>
+{% set d = event_info.dates %}
+<section class="b curto claro"><div class="w d2"><div><h2 style="margin-bottom:30px">{{ t('Datas do simpósio', 'Symposium dates') }}</h2><ol class="lp" data-prazos>{% for data, txt in [(d.abstract_deadline, t('Prazo para submissão de resumo', 'Abstract submission deadline')), (d.abstract_acceptance, t('Aceite dos resumos', 'Abstract acceptance')), (d.full_paper_open, t('Abertura da submissão de artigo completo', 'Full paper submission opens')), (d.full_paper_deadline, t('Prazo para submissão de artigo completo', 'Full paper submission deadline')), (d.full_paper_acceptance, t('Aceite dos artigos completos', 'Full paper acceptance')), (d.revised_version, t('Prazo para submissão da versão revisada', 'Revised version deadline'))] %}<li data-dia="{{ data }}"><b>{{ dia(data) }}</b><span>{{ txt }}</span></li>{% endfor %}<li data-dia="22/03/2027"><b>{{ d.symposium }}</b><span>{{ t('Simpósio', 'Symposium') }}</span></li></ol></div>
+<div><h2 style="margin-bottom:30px">{{ t('Datas da III Feira de Extensão', 'Dates of the third Outreach Fair') }}</h2><ol class="lp" data-prazos><li data-dia="13/10/2026"><b>{{ dia('13/10/2026') }}</b><span>{{ t('Abertura das inscrições das equipes', 'Team registration opens') }}</span></li><li data-dia="31/10/2026"><b>{{ dia('31/10/2026') }}</b><span>{{ t('Prazo para inscrição', 'Registration deadline') }}</span></li></ol><div class="acoes"><a class="bt" href="https://forms.gle/RDiUhAi4eT7bHH9E7" target="_blank" rel="noopener">{{ t('Formulário de inscrição', 'Registration form') }} {{ ico() }}</a><a class="bt" href="{{ url_for('static', filename='simcompi-templates/EDITAL_FEIRA_EXTENSAO27.pdf') }}" download>{{ t('Edital da feira, PDF', 'Fair call, PDF (in Portuguese)') }} {{ ico('b') }}</a></div></div></div></section>
+<section class="b fundo2"><div class="w d2 meio"><h2>{{ t('Modelos para o artigo completo', 'Full paper templates') }}</h2><div><p class="p18">{{ t('O pacote traz as diretrizes de formatação e os modelos obrigatórios em Word e LaTeX.', 'The package has the formatting guidelines and the required templates in Word and LaTeX.') }}</p><div class="acoes" style="margin-top:24px"><a class="bt" href="{{ url_for('static', filename='simcompi-templates/TEMPLATES_SIMCOMPI27.zip') }}" download>{{ t('Baixar modelos, ZIP', 'Download templates, ZIP') }} {{ ico('b') }}</a><a class="lk" href="{{ url_for('proceedings.normas') }}">{{ t('Normas completas', 'Full guidelines (in Portuguese)') }} {{ ico() }}</a><a class="lk" href="{{ url_for('proceedings.proceedings_index') }}">{{ t('Anais do evento', 'Proceedings') }} {{ ico() }}</a></div></div></div></section>
+<section class="b curto claro" id="guidelines"><div class="w"><div id="even3-widget-submission"></div><script src="https://www.even3.com.br/widget/js?e={{ event.even3_slug }}&t=submission&lang={{ t('pt', 'en') }}" async></script></div></section>
 {% endblock %}

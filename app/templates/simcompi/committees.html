@@ -1,39 +1,8 @@
-{% extends "components/base.html" %}
-{% block title %}LAMEC - Comissões do Evento{% endblock %}
-
+{% extends "simcompi/_base.html" %}
+{% from "components/macros.html" import render_committee_table %}
+{% block title %}SIMCOMPI - {{ t('Comissões', 'Committees') }}{% endblock %}
+{% block desc %}{{ t('Coordenação geral, comissão organizadora e comissão científica do III SIMCOMPI.', 'General chair, organizing committee and scientific committee of the III SIMCOMPI.') }}{% endblock %}
 {% block content %}
-    <header class="page-header">
-        <h1>Comissões do Evento</h1>
-    </header>
-
-    <div class="container" style="text-align: left;">
-        <a href="{{ url_for('proceedings.simcompi') }}" class="btn btn-outline" style="margin: 20px 0;"><i class="fa-solid fa-arrow-left"></i> Voltar para a página do evento</a>
-    </div>
-
-    <main class="container" style="margin-bottom: 60px;">
-        <div class="info-card">
-            <div class="info-card-header">
-                <i class="fa-solid fa-circle-info"></i> COORDENAÇÃO GERAL
-            </div>
-            <div class="info-card-body">
-                <ul class="info-list">
-                    <li><strong>Responsável:</strong> Simone dos Santos Hoefel</li>
-                    <li><strong>Endereço:</strong>
-                    Laboratório de Métodos de Modelagem Computacional<br>
-                    Universidade Federal do Piauí (UFPI)<br>
-                    Campus Universitário Ministro Petrônio Portella<br>
-                    Ininga, Teresina - PI, 64049-550. Brazil.</li>   
-                    <li><strong><i class="fa-solid fa-envelope"></i> E-mail:</strong> simcompiaui@gmail.com</li>
-                </ul>
-            </div>
-        </div>
-
-        {% from "components/macros.html" import render_committee_table %}
-
-        <h2 class="section-title">Comissão organizadora</h2>
-        {{ render_committee_table(committees.organizing) }}
-
-        <h2 class="section-title">Comissão científica</h2>
-        {{ render_committee_table(committees.scientific) }}
-    </main>
+<section class="cb"><canvas data-contornos aria-hidden="true"></canvas><div class="w"><h1>{{ t('Comissões do evento', 'Event committees') }}</h1></div></section>
+<section class="b curto claro"><div class="w"><div class="gp" style="border:0"><h2>{{ t('Coordenação geral', 'General chair') }}</h2><div class="texto p18"><p><b>Simone dos Santos Hoefel</b></p><p>{{ t('Laboratório de Métodos de Modelagem Computacional', 'Laboratory of Computational Modeling Methods') }}<br>{{ t('Universidade Federal do Piauí (UFPI)', 'Federal University of Piauí (UFPI)') }}<br>Campus Universitário Ministro Petrônio Portella<br>Ininga, Teresina - PI, 64049-550</p><p><a href="mailto:simcompiaui@gmail.com">simcompiaui@gmail.com</a></p></div></div><div class="gp"><h2>{{ t('Comissão organizadora', 'Organizing committee') }}</h2><div>{{ render_committee_table(committees.organizing) }}</div></div><div class="gp"><h2>{{ t('Comissão científica', 'Scientific committee') }}</h2><div>{{ render_committee_table(committees.scientific) }}</div></div></div></section>
 {% endblock %}

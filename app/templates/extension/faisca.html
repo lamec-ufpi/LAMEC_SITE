@@ -1,16 +1,14 @@
 {% extends "components/base.html" %}
-{% block title %}LAMEC - Projeto Faísca{% endblock %}
-
+{% from "components/macros.html" import ico, foto %}
+{% block title %}Projeto Faísca - LAMEC UFPI{% endblock %}
+{% block desc %}{{ t('Projeto Faísca, do LAMEC UFPI: mais mulheres na Engenharia Mecânica.', 'Projeto Faísca, by LAMEC UFPI: more women in Mechanical Engineering.') }}{% endblock %}
+{% block tema %}faisca{% endblock %}
+{% block cor_tema %}#2B0608{% endblock %}
+{% block icone %}<link rel="icon" href="{{ url_for('static', filename='images/brand/faisca-logo.png') }}">{% endblock %}
+{% block navigation %}{% from "components/macros.html" import ico, troca_idioma %}<header class="topo"><div class="w"><a href="#inicio" style="font:500 22px/1 var(--titulo);padding:8px 0;text-decoration:none">Projeto Faísca</a><nav id="nav" aria-label="{{ t('Principal', 'Main') }}" style="display:flex;flex:none;padding:0;gap:14px;order:9">{% if tem_ingles %}{{ troca_idioma(url_for(request.endpoint, lang=t('en', 'pt')|string)) }}{% endif %}<a class="bt" href="{{ url_for('main.index') }}">LAMEC {{ ico() }}</a></nav></div></header>{% endblock %}
 {% block content %}
-    <header class="simcompi-hero" style="background-image: linear-gradient(rgba(0, 2, 3, 0.7), rgba(0, 0, 0, 0.7)), url('{{ url_for('static', filename='images/backgrounds/home/fire-background.jpg') }}');">
-        <img src="{{ url_for('static', filename='images/brand/faisca-logo.png') }}" alt="FAÍSCA Logo" class="logo-image" style="max-width: 300px;">
-    </header>
-
-    <section class="simcompi-intro">
-        <p>Faísca is a project that aims to strengthen the female presence in mechanical engineering, promoting a more inclusive, welcoming and motivating environment. The initiative seeks to encourage female students to participate, offering support, inspiration, and representation to overcome challenges and drive change in the field.</p>
-        
-        <div class="subscribe-btn-container">
-            <a href="https://instagram.com/faisca.ufpi/" class="btn btn-primary" target="_blank" rel="noopener">Visit the Instagram</a>
-        </div>
-    </section>
+<section class="fh" id="inicio"><canvas data-faiscas aria-hidden="true"></canvas><div class="w"><h1>{{ foto('images/brand/faisca-logo.png', 'Projeto Faísca', '', '330px', False) }}</h1><p>{{ t('Uma faísca basta para acender uma engenharia com mais mulheres.', 'One spark is enough to light up engineering with more women.') }}</p><a class="bt p" href="https://instagram.com/faisca.ufpi/">{{ t('Seguir @faisca.ufpi', 'Follow @faisca.ufpi') }} {{ ico() }}</a></div></section>
+<section class="b claro"><div class="w d2"><h2>{{ t('Mais mulheres na Engenharia Mecânica', 'More women in Mechanical Engineering') }}</h2><div class="texto p18"><p>{{ t('O Faísca é um projeto que busca fortalecer a presença feminina na Engenharia Mecânica e criar um ambiente mais inclusivo, acolhedor e motivador.', 'Faísca (“spark”) is a project that strengthens the presence of women in Mechanical Engineering and creates a more inclusive, welcoming and motivating environment.') }}</p><p>{{ t('A iniciativa incentiva as alunas a participar, com apoio, inspiração e representatividade para superar desafios e transformar a área.', 'It encourages women students to take part, with support, inspiration and representation to overcome challenges and transform the field.') }}</p></div></div></section>
+<section class="b forte"><div class="w d2 meio"><h2>{{ t('Quer participar ou apoiar?', 'Want to join or support it?') }}</h2><div><p class="p18">{{ t('O projeto publica as atividades no Instagram. Mande uma mensagem por lá ou escreva para o laboratório.', 'The project posts its activities on Instagram. Send a message there or write to the lab.') }}</p><div class="acoes" style="margin-top:24px"><a class="bt p" href="https://instagram.com/faisca.ufpi/">{{ t('Abrir o Instagram', 'Open Instagram') }} {{ ico() }}</a><a class="bt" href="{{ url_for('main.index') }}#contact">{{ t('Contato do LAMEC', 'Contact LAMEC') }} {{ ico() }}</a></div></div></div></section>
 {% endblock %}
+{% block extra_js %}<script src="{{ url_for('static', filename='js/enfeites.js') }}{{ versao }}"></script>{% endblock %}

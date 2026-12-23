@@ -1,29 +1,8 @@
-{% extends "components/base.html" %}
-{% block title %}LAMEC - Contato do Evento{% endblock %}
-
+{% extends "simcompi/_base.html" %}
+{% from "components/macros.html" import ico %}
+{% block title %}SIMCOMPI - {{ t('Contato', 'Contact') }}{% endblock %}
+{% block desc %}{{ t('E-mail, Instagram e local do III SIMCOMPI, na UFPI, em Teresina.', 'Email, Instagram and venue of the III SIMCOMPI at UFPI, Teresina, Brazil.') }}{% endblock %}
 {% block content %}
-
-    <div class="container" style="text-align: left;">
-        <a href="{{ url_for('proceedings.simcompi') }}" class="btn btn-outline" style="margin: 20px 0;"><i class="fa-solid fa-arrow-left"></i> Voltar para a página do evento</a>
-    </div>
-
-
-    <main class="contact-section container" id="contact" style=" margin-bottom: 60px;">
-        <h1 class="section-title">Contato do Evento</h1>
-        <div class="contact-grid">
-            <div class="contact-info dark-card">
-                <p>Estamos à disposição para ajudar com dúvidas ou informações sobre o SIMCOMPI. Entre em contato conosco:</p>
-                <h4 style="margin-top: 20px;">E-mail Oficial do Evento</h4>
-                <p> simcompiaui@gmail.com</p>
-                
-                <h4 style="margin-top: 20px;">Local do Evento</h4>
-                <p>Auditório do Centro de Tecnologia<br>Universidade Federal do Piauí (UFPI)<br>Teresina - PI, Brasil</p>
-
-                <h4 style="margin-top: 20px;">Redes Sociais</h4>
-                <div class="social-icons">
-                    <a href="https://www.instagram.com/simcompi" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-                </div>
-            </div>
-        </div>
-    </main>
+<section class="cb"><canvas data-contornos aria-hidden="true"></canvas><div class="w"><h1>{{ t('Contato do evento', 'Event contact') }}</h1><p>{{ t('Dúvidas ou informações sobre o SIMCOMPI? Fale com a organização.', 'Questions about SIMCOMPI? Get in touch with the organizers.') }}</p></div></section>
+<section class="b curto claro" id="contact"><div class="w"><dl class="t p18"><div><dt>{{ t('E-mail oficial', 'Official email') }}</dt><dd><a href="mailto:simcompiaui@gmail.com">simcompiaui@gmail.com</a></dd></div><div><dt>{{ t('Local', 'Venue') }}</dt><dd>{{ t('Auditório do Centro de Tecnologia<br>Universidade Federal do Piauí (UFPI)<br>Teresina - PI, Brasil', 'Technology Center Auditorium<br>Federal University of Piauí (UFPI)<br>Teresina - PI, Brazil') }}</dd></div><div><dt>Instagram</dt><dd><a href="https://www.instagram.com/simcompi">@simcompi</a></dd></div></dl><div class="acoes" style="margin-top:30px"><a class="bt" href="{{ url_for('proceedings.simcompi') }}">{{ t('Página do evento', 'Event page') }} {{ ico() }}</a></div></div></section>
 {% endblock %}

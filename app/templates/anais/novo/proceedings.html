@@ -1,0 +1,9 @@
+{% extends "anais/novo/layout.html" %}
+{% from "components/macros.html" import ico, foto %}
+{% block title %}Anais do SIMCOMPI - ISSN 3086-7940{% endblock %}
+{% block proceedings_content %}
+<h1 style="font-size:clamp(34px,4.6vw,62px);max-width:16em">Anais do Simpósio de Modelagem Computacional em Ciência e Tecnologia do Piauí</h1>
+<p class="p18 s" style="margin:20px 0 clamp(34px,4vw,60px)">Publicação científica oficial do SIMCOMPI, organizada pelo LAMEC da UFPI. Artigos completos avaliados por pares, em acesso aberto.</p>
+<div class="vols">{% for v in proceedings_data.volumes %}<a href="{{ url_for('proceedings.volume', volume_id=v.id) }}">{{ foto(v.cover_img, 'Capa do volume de ' ~ v.year, sizes='(max-width:700px) 44vw, 400px') }}<h3>Vol. {{ v.id.split('_')[1] }}, {{ v.year }}</h3><p>{% set n = namespace(t=0) %}{% for c in v.categories %}{% set n.t = n.t + c.articles|length %}{% endfor %}{{ n.t ~ ' artigos' if n.t else 'Publicado ao final do evento' }}</p></a>{% endfor %}</div>
+<div class="acoes" style="margin-top:clamp(34px,4vw,60px)"><a class="bt p" href="{{ url_for('proceedings.arquivo') }}">Arquivo completo {{ ico() }}</a><a class="lk" href="{{ url_for('proceedings.apresentacao') }}">Apresentação {{ ico() }}</a><a class="lk" href="{{ url_for('proceedings.expediente') }}">Corpo editorial {{ ico() }}</a><a class="lk" href="{{ url_for('proceedings.normas') }}">Normas e submissões {{ ico() }}</a></div>
+{% endblock %}

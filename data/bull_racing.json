@@ -2,99 +2,127 @@
   "brand": {
     "name": "Bull Racing",
     "subtitle": "Fórmula SAE · UFPI",
+    "subtitle_en": "Formula SAE · UFPI",
     "logo": "geral/logo.jpg",
     "title": "Bull Racing | Fórmula SAE UFPI",
+    "title_en": "Bull Racing | Formula SAE UFPI",
     "description": "Bull Racing, equipe de Fórmula SAE da UFPI. Conheça o projeto BR-02, a equipe e sua trajetória na competição.",
+    "description_en": "Bull Racing, the UFPI Formula SAE team. Meet the BR-02 project, the team and its history in the competition.",
     "banner_logo": "images/brand/bullracing-logo.png"
   },
   "nav": [
     {
       "anchor": "sobre",
-      "label": "Equipe"
+      "label": "Equipe",
+      "label_en": "Team"
     },
     {
       "anchor": "prototipo",
-      "label": "Protótipo"
+      "label": "Protótipo",
+      "label_en": "Prototype"
     },
     {
       "anchor": "diretoria",
-      "label": "Diretoria"
+      "label": "Diretoria",
+      "label_en": "Board"
     },
     {
       "anchor": "competicao",
-      "label": "Competição"
+      "label": "Competição",
+      "label_en": "Competition"
     },
     {
       "anchor": "patrocinadores",
-      "label": "Patrocinadores"
+      "label": "Patrocinadores",
+      "label_en": "Sponsors"
     },
     {
       "anchor": "contato",
-      "label": "Contato"
+      "label": "Contato",
+      "label_en": "Contact"
     }
   ],
   "hero": {
     "image": {
       "img": "geral/oficina.jpg",
       "alt": "Carro da Bull Racing com estrutura tubular vermelha na oficina",
+      "alt_en": "Bull Racing car with red tubular frame in the workshop",
       "width": 1440,
       "height": 1707
     },
-    "lead": "A única equipe de Fórmula SAE do Piauí."
+    "lead": "A única equipe de Fórmula SAE do Piauí.",
+    "lead_en": "The only Formula SAE team in Piauí, Brazil."
   },
   "about": {
     "title": "Engenharia feita na UFPI.",
-    "lead": "A Bull Racing é a única equipe de Fórmula SAE do Piauí. Os estudantes da UFPI conduzem o projeto do início ao fim, do desenho em CAD à fabricação, montagem e aos testes do monoposto.",
+    "title_en": "Engineering made at UFPI.",
+    "lead": "A Bull Racing é a única equipe de Fórmula SAE do Piauí. Os estudantes da UFPI conduzem o projeto do início ao fim, do desenho em CAD à fabricação, à montagem e aos testes do monoposto.",
+    "lead_en": "Bull Racing is the only Formula SAE team in Piauí. UFPI students run the project from start to finish, from CAD design to manufacturing, assembly and testing of the single-seater.",
     "text": "A equipe levou seu carro à 19ª Fórmula SAE Brasil, em Piracicaba (SP), e apresentou o projeto ao público na Campus Party Piauí 2026.",
+    "text_en": "The team took its car to the 19th Formula SAE Brasil, in Piracicaba (SP), and presented the project to the public at Campus Party Piauí 2026.",
     "link": {
       "label": "Bull Racing na Campus Party",
+      "label_en": "Bull Racing at Campus Party",
       "url": "https://www.instagram.com/bullracing_fsae/reel/DgH6LbEBTBO/"
     },
     "photo": {
       "img": "geral/equipe-campus-party.jpg",
       "alt": "Integrantes da Bull Racing reunidos na Campus Party Piauí",
+      "alt_en": "Bull Racing members at Campus Party Piauí",
       "width": 640,
       "height": 1136,
-      "caption": "Campus Party Piauí · 2026"
+      "caption": "Campus Party Piauí · 2026",
+      "caption_en": "Campus Party Piauí · 2026"
     }
   },
   "prototype": {
     "title": "BR-02",
     "text": "O novo monoposto está em construção, com testes do motor já divulgados pela equipe.",
+    "text_en": "The new single-seater is under construction, and the team has already shared engine tests.",
     "specs": [
       {
         "label": "Propulsão",
-        "value": "Motor a combustão em testes"
+        "label_en": "Powertrain",
+        "value": "Motor a combustão em testes",
+        "value_en": "Combustion engine under test"
       },
       {
         "label": "Projeto",
-        "value": "Reformulação com foco em reduzir massa e melhorar o desempenho"
+        "label_en": "Design",
+        "value": "Reformulação com foco em reduzir massa e melhorar o desempenho",
+        "value_en": "Redesigned to cut mass and improve performance"
       }
     ],
     "link": {
       "label": "Veja os testes do motor",
+      "label_en": "Watch the engine tests",
       "url": "https://www.instagram.com/bullracing_fsae/reel/Dees2rzsZlr/"
     },
     "photo": {
       "img": "geral/testes-br02.jpg",
       "alt": "Integrante da Bull Racing ao lado da estrutura tubular durante o trabalho na oficina",
+      "alt_en": "Bull Racing member next to the tubular frame at work in the workshop",
       "width": 540,
       "height": 960,
-      "caption": "Testes do motor · BR-02"
+      "caption": "Testes do motor · BR-02",
+      "caption_en": "Engine tests · BR-02"
     }
   },
   "board": {
     "title": "Diretoria",
+    "title_en": "Board",
     "members": [
       {
         "name": "Marcus Vinicios Sousa do Vale",
         "role": "Capitão",
+        "role_en": "Captain",
         "img": "diretores/marcus-vale.jpeg",
         "profile_url": null
       },
       {
         "name": "Luiza Simm Santos",
         "role": "Vice-capitã",
+        "role_en": "Vice-captain",
         "img": "diretores/luiza-simm.jpeg",
         "profile_url": null
       },
@@ -107,18 +135,21 @@
       {
         "name": "Luís Gustavo Araújo Moura",
         "role": "Suspensão",
+        "role_en": "Suspension",
         "img": "diretores/luis-araujo.jpeg",
         "profile_url": null
       },
       {
         "name": "Jordan de Moura Fé Silva",
         "role": "Freios",
+        "role_en": "Brakes",
         "img": "diretores/jordan-moura.jpeg",
         "profile_url": null
       },
       {
         "name": "Yago Lohann Lima Magalhães",
         "role": "Elétrica",
+        "role_en": "Electrical",
         "img": "diretores/yago-lima.jpeg",
         "profile_url": null
       },
@@ -131,11 +162,13 @@
       {
         "name": "Carlos Eduardo de Carvalho Silva",
         "role": "Diretoria",
+        "role_en": "Board",
         "img": "diretores/carlos-eduardo.jpeg",
         "profile_url": null
       }
     ],
     "coordination": "Coordenação do projeto",
+    "coordination_en": "Project coordination",
     "coordinators": [
       "Prof. Dr. Rômulo Luz Cortez",
       "Profa. Dra. Simone dos Santos Hoefel"
@@ -143,199 +176,261 @@
   },
   "competition": {
     "title": "Fórmula SAE Brasil 2023",
+    "title_en": "Formula SAE Brasil 2023",
     "text": "Na 19ª edição da competição, a Bull Racing levou a Piracicaba o carro nº 36, construído por estudantes da UFPI. A equipe destacou a chegada do monoposto a São Paulo como um marco para o projeto.",
+    "text_en": "At the 19th edition of the competition, Bull Racing took car no. 36, built by UFPI students, to Piracicaba. The team called the arrival of the single-seater in São Paulo a milestone for the project.",
     "slides": [
       {
         "img": "competicao/fsae-2023-01.webp",
         "alt": "Integrantes da Bull Racing, seu carro e a bandeira do Piauí em Piracicaba",
+        "alt_en": "Bull Racing members, their car and the Piauí flag in Piracicaba",
         "width": 1080,
         "height": 1350,
-        "caption": "A equipe e a bandeira do Piauí em Piracicaba"
+        "caption": "A equipe e a bandeira do Piauí em Piracicaba",
+        "caption_en": "The team and the Piauí flag in Piracicaba"
       },
       {
         "img": "competicao/fsae-2023-03.webp",
         "alt": "Integrantes da Bull Racing reunidos com o monoposto no box",
+        "alt_en": "Bull Racing members with the single-seater in the pit",
         "width": 1080,
         "height": 810,
-        "caption": "Integrantes e monoposto no box"
+        "caption": "Integrantes e monoposto no box",
+        "caption_en": "Members and single-seater in the pit"
       },
       {
         "img": "competicao/fsae-2023-05.webp",
         "alt": "Registro dos bastidores com estudantes trabalhando junto ao carro",
+        "alt_en": "Behind the scenes with students working on the car",
         "width": 1080,
         "height": 1920,
-        "caption": "Bastidores da equipe"
+        "caption": "Bastidores da equipe",
+        "caption_en": "Behind the scenes"
       },
       {
         "img": "competicao/fsae-2023-06.webp",
         "alt": "Foto em preto e branco do monoposto e seus pneus",
+        "alt_en": "Black and white photo of the single-seater and its tyres",
         "width": 1080,
         "height": 1920,
-        "caption": "O monoposto em detalhe"
+        "caption": "O monoposto em detalhe",
+        "caption_en": "The single-seater in detail"
       },
       {
         "img": "competicao/fsae-2023-07.webp",
         "alt": "Integrantes da Bull Racing junto ao estande na competição",
+        "alt_en": "Bull Racing members at their stand in the competition",
         "width": 1080,
         "height": 1920,
-        "caption": "A equipe no estande"
+        "caption": "A equipe no estande",
+        "caption_en": "The team at the stand"
       },
       {
         "img": "competicao/fsae-2023-08.webp",
         "alt": "Vista do circuito do Esporte Clube Piracicabano de Automobilismo",
+        "alt_en": "View of the Esporte Clube Piracicabano de Automobilismo track",
         "width": 1080,
         "height": 1920,
-        "caption": "O circuito no ECPA"
+        "caption": "O circuito no ECPA",
+        "caption_en": "The ECPA track"
       },
       {
         "img": "competicao/fsae-2023-02.webp",
         "alt": "A equipe reunida em área aberta atrás do monoposto",
+        "alt_en": "The team outdoors behind the single-seater",
         "width": 1080,
         "height": 1350,
-        "caption": "Foto oficial da equipe"
+        "caption": "Foto oficial da equipe",
+        "caption_en": "Official team photo"
       },
       {
         "img": "competicao/fsae-2023-04.webp",
         "alt": "Grupo de estudantes posa ao redor do carro sob a tenda da competição",
+        "alt_en": "Students pose around the car under the competition tent",
         "width": 1080,
         "height": 810,
-        "caption": "A Bull Racing reunida no box"
+        "caption": "A Bull Racing reunida no box",
+        "caption_en": "Bull Racing together in the pit"
       }
     ],
     "album": {
       "label": "Ver mais",
+      "label_en": "See more",
       "url": "https://www.instagram.com/bullracing_fsae/p/CvkwPjZvXqe/"
     }
   },
   "archive": {
     "title": "Ficha técnica do carro nº 36",
+    "title_en": "Technical data of car no. 36",
     "source": {
       "label": "Abrir a Revista de Equipes 2023",
+      "label_en": "Open the 2023 team magazine",
       "url": "https://www.scribd.com/document/665355356/FSAE-2023-REVISTA"
     },
     "groups": [
       {
         "title": "Motor e transmissão",
+        "title_en": "Engine and transmission",
         "specs": [
           {
             "label": "Motor",
+            "label_en": "Engine",
             "value": "XT660"
           },
           {
             "label": "Combustível",
-            "value": "Gasolina"
+            "label_en": "Fuel",
+            "value": "Gasolina",
+            "value_en": "Gasoline"
           },
           {
             "label": "Arrefecimento",
-            "value": "Radiador do Chevrolet Corsa"
+            "label_en": "Cooling",
+            "value": "Radiador do Chevrolet Corsa",
+            "value_en": "Chevrolet Corsa radiator"
           },
           {
             "label": "Transmissão",
-            "value": "Pinhão original da XT660, coroa de 46 dentes e diferencial aberto do Gol G4"
+            "label_en": "Transmission",
+            "value": "Pinhão original da XT660, coroa de 46 dentes e diferencial aberto do Gol G4",
+            "value_en": "Original XT660 sprocket, 46-tooth ring and open differential from the VW Gol G4"
           },
           {
             "label": "Eletrônica",
+            "label_en": "Electronics",
             "value": "ECU FuelTech 450"
           }
         ]
       },
       {
         "title": "Suspensão e rodagem",
+        "title_en": "Suspension and wheels",
         "specs": [
           {
             "label": "Suspensão",
-            "value": "Braços sobrepostos de comprimentos diferentes (SLA), acionamento direto e molas de compressão"
+            "label_en": "Suspension",
+            "value": "Braços sobrepostos de comprimentos diferentes (SLA), acionamento direto e molas de compressão",
+            "value_en": "Short-long arm (SLA), direct acting, with compression springs"
           },
           {
             "label": "Freios",
-            "value": "Cilindro-mestre Wilwood e pinças da Twister e da Yes"
+            "label_en": "Brakes",
+            "value": "Cilindro-mestre Wilwood e pinças da Twister e da Yes",
+            "value_en": "Wilwood master cylinder and calipers from the Twister and the Yes"
           },
           {
             "label": "Pneus",
+            "label_en": "Tyres",
             "value": "P185/70 R14"
           },
           {
             "label": "Rodas",
-            "value": "Aro 14"
+            "label_en": "Wheels",
+            "value": "Aro 14",
+            "value_en": "14-inch rims"
           }
         ]
       },
       {
         "title": "Dimensões e massa",
+        "title_en": "Dimensions and mass",
         "specs": [
           {
             "label": "Bitola dianteira",
-            "value": "1.400 mm"
+            "label_en": "Front track",
+            "value": "1.400 mm",
+            "value_en": "1,400 mm"
           },
           {
             "label": "Bitola traseira",
-            "value": "1.300 mm"
+            "label_en": "Rear track",
+            "value": "1.300 mm",
+            "value_en": "1,300 mm"
           },
           {
             "label": "Entre-eixos",
-            "value": "1.580 mm"
+            "label_en": "Wheelbase",
+            "value": "1.580 mm",
+            "value_en": "1,580 mm"
           },
           {
             "label": "Massa",
+            "label_en": "Mass",
             "value": "340 kg"
           },
           {
             "label": "Comprimento, largura e altura totais",
-            "value": "Sem valores na revista"
+            "label_en": "Overall length, width and height",
+            "value": "Sem valores na revista",
+            "value_en": "Not given in the magazine"
           }
         ]
       }
     ],
     "cad_title": "Desenhos CAD publicados na revista",
+    "cad_title_en": "CAD drawings published in the magazine",
     "cad": [
       {
         "img": "competicao/cad-2023-frontal.png",
         "alt": "Desenho CAD frontal do carro nº 36, com as rodas e o arco de proteção",
+        "alt_en": "Front CAD drawing of car no. 36, with wheels and roll hoop",
         "width": 368,
         "height": 326,
-        "caption": "Vista frontal"
+        "caption": "Vista frontal",
+        "caption_en": "Front view"
       },
       {
         "img": "competicao/cad-2023-lateral.png",
         "alt": "Desenho CAD de perfil do monoposto nº 36",
+        "alt_en": "Side CAD drawing of single-seater no. 36",
         "width": 518,
         "height": 262,
-        "caption": "Vista lateral"
+        "caption": "Vista lateral",
+        "caption_en": "Side view"
       },
       {
         "img": "competicao/cad-2023-perspectiva.png",
         "alt": "Desenho CAD do monoposto nº 36 em perspectiva",
+        "alt_en": "Perspective CAD drawing of single-seater no. 36",
         "width": 496,
         "height": 312,
-        "caption": "Perspectiva"
+        "caption": "Perspectiva",
+        "caption_en": "Perspective"
       }
     ]
   },
   "partners": {
     "title": "Parcerias e apoios",
+    "title_en": "Partners and support",
     "institutions": [
       {
         "name": "UFPI",
-        "description": "Universidade Federal do Piauí"
+        "description": "Universidade Federal do Piauí",
+        "description_en": "Federal University of Piauí"
       },
       {
         "name": "CT",
-        "description": "Centro de Tecnologia da UFPI"
+        "description": "Centro de Tecnologia da UFPI",
+        "description_en": "UFPI Technology Center"
       },
       {
         "name": "CAEM",
-        "description": "Centro Acadêmico de Engenharia Mecânica"
+        "description": "Centro Acadêmico de Engenharia Mecânica",
+        "description_en": "Mechanical Engineering student union"
       },
       {
         "name": "LAMEC",
-        "description": "Laboratório de Métodos de Modelagem Computacional da UFPI"
+        "description": "Laboratório de Métodos de Modelagem Computacional da UFPI",
+        "description_en": "UFPI Laboratory of Computational Modeling Methods"
       }
     ],
     "contact": {
       "label": "Converse com a equipe sobre patrocínio",
+      "label_en": "Talk to the team about sponsorship",
       "url": "https://www.instagram.com/bullracing_fsae/"
     },
     "archive_title": "Patrocinadores e apoiadores de 2023",
+    "archive_title_en": "Sponsors and supporters in 2023",
     "logos": [
       {
         "img": "patrocinadores/one-internet-group.png",
@@ -359,16 +454,21 @@
       }
     ],
     "thanks": "A equipe também agradeceu a Fernandin e à P. Abreu Cutelaria naquela edição.",
+    "thanks_en": "The team also thanked Fernandin and P. Abreu Cutelaria that year.",
     "thanks_link": {
       "label": "Veja os agradecimentos",
+      "label_en": "See the thank-you post",
       "url": "https://www.instagram.com/bullracing_fsae/reel/Cvctq32NovU/"
     }
   },
   "recruitment": {
     "title": "Faça parte da Bull.",
+    "title_en": "Join Bull Racing.",
     "text": "A seletiva 2026.1 já divulgou seus novos integrantes. Acompanhe o perfil da equipe para saber quando abrem as próximas inscrições.",
+    "text_en": "The 2026.1 selection has already announced its new members. Follow the team profile to find out when the next applications open.",
     "link": {
       "label": "Entrar em contato",
+      "label_en": "Get in touch",
       "url": "https://www.instagram.com/bullracing_fsae/"
     }
   }

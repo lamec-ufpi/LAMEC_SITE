@@ -1,4 +1,4 @@
-{% extends "components/layout.html" %}
+{% extends "anais/original/layout.html" %}
 {% block title %}LAMEC - Expediente{% endblock %}
 
 {% block proceedings_content %}
@@ -28,7 +28,7 @@
         </div>
     </div>
 
-    {% from "components/macros.html" import render_committee_table %}
+    {% from "anais/original/macros.html" import render_committee_table %}
 
     <h2 class="section-title">Conselho Editorial</h2>
     {{ render_committee_table(committees.organizing) }}

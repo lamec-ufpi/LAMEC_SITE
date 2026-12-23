@@ -1,4 +1,4 @@
-{% extends "components/layout.html" %}
+{% extends "anais/original/layout.html" %}
 {% block title %}LAMEC - Arquivo de Anais{% endblock %}
 
 {% block proceedings_content %}
@@ -32,7 +32,7 @@
 
     <!-- Template Invisível pro JS clonar! -->
     <template id="article-card-template">
-        {% from "components/macros.html" import render_article_card %}
+        {% from "anais/original/macros.html" import render_article_card %}
         {{ render_article_card({}, is_js_template=True) }}
     </template>
 {% endblock %}

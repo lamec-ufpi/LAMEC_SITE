@@ -1,4 +1,4 @@
-{% extends "components/layout.html" %}
+{% extends "anais/original/layout.html" %}
 {% block title %}LAMEC - {{ volume.title }}{% endblock %}
 
 {% block proceedings_content %}
@@ -15,7 +15,7 @@
     </div>
 
     {% if volume.categories %}
-        {% from "components/macros.html" import render_article_card %}
+        {% from "anais/original/macros.html" import render_article_card %}
         {% for category in volume.categories %}
             <h2 class="section-title-highlight">{{ category.name }}</h2>
 

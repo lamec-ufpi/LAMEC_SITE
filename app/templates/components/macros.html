@@ -1,62 +1,52 @@
-{% macro render_committee_table(committee_list) %}
-<div class="table-responsive">
-    <table class="styled-table">
-        <thead><tr><th>Nome</th><th>Instituição</th></tr></thead>
-        <tbody>
-            {% for member in committee_list %}
-            <tr><td><strong>{{ member.name }}</strong></td><td>{{ member.institution }}</td></tr>
-            {% endfor %}
-        </tbody>
-    </table>
-</div>
+{# Seta padrão dos botões e links #}
+{% macro ico(n='s') %}<svg class="i" aria-hidden="true"><use href="#{{ n }}"/></svg>{% endmacro %}
+
+{# Botão de idioma: leva à mesma página no outro idioma. outro = url_for(request.endpoint, lang=...) #}
+{% macro troca_idioma(outro) %}<a class="idi" href="{{ outro }}" hreflang="{{ t('en', 'pt-BR') }}" lang="{{ t('en', 'pt-BR') }}" aria-label="{{ t('Read this page in English', 'Ler esta página em português') }}">{{ t('EN', 'PT') }}</a>{% endmacro %}
+
+{# Imagem responsiva: usa as versões leves de static/web quando existem. caminho = 'images/...' #}
+{% macro foto(caminho, alt='', cls='', sizes='100vw', lazy=True, prop='') -%}
+{% set v = versoes(caminho) %}
+{%- if v -%}<img {% if cls %}class="{{ cls }}" {% endif %}src="{{ url_for('static', filename=v.v[-1][0]) }}" {% if v.v|length > 1 %}srcset="{% for a, l in v.v %}{{ url_for('static', filename=a) }} {{ l }}w{% if not loop.last %}, {% endif %}{% endfor %}" sizes="{{ sizes }}" {% endif %}width="{{ v.w }}" height="{{ v.h }}" alt="{{ alt }}" {% if lazy %}loading="lazy" decoding="async"{% else %}fetchpriority="high"{% endif %} {{ prop }}>
+{%- else -%}<img {% if cls %}class="{{ cls }}" {% endif %}src="{{ url_for('static', filename=caminho) }}" alt="{{ alt }}" {% if lazy %}loading="lazy"{% endif %} {{ prop }}>{%- endif %}
+{%- endmacro %}
+{% macro foto_url(caminho) %}{% set v = versoes(caminho) %}{{ url_for('static', filename=v.v[-1][0] if v else caminho) }}{% endmacro %}
+
+{# Nomes em CAIXA ALTA no JSON aparecem com iniciais maiúsculas #}
+{% macro nome(n) %}{% if n == n|upper %}{% for p in n.split(' ') %}{% set q = p[0] ~ p[1:]|lower %}{{ q|lower if q in ['De', 'Da', 'Do', 'Dos', 'Das', 'E'] else ("L'Hauã" if q == "L'hauã" else q) }}{{ '' if loop.last else ' ' }}{% endfor %}{% else %}{{ n }}{% endif %}{% endmacro %}
+
+{# Cartão de pessoa: abre a ficha (components/_ficha.html) com foto grande e minicurrículo #}
+{% macro pessoa(p, i=0, papel=None) %}
+{% set pares = [('#279AA0','#D3C846'),('#E24040','#D68029'),('#2C77B7','#58E6C3'),('#2DA379','#D3C846'),('#2C3C97','#279AA0'),('#D68029','#E24040')] %}
+{% set c = pares[i % 6] %}
+<li><button type="button" data-ficha data-nome="{{ nome(p.name) }}" data-papel="{{ papel or p.role }}" data-img="{{ foto_url(p.img) }}" data-link="{{ p.lattes if '0000000000000000' not in (p.lattes or '') else '' }}" data-posicao="{{ p.posicao or '' }}" data-tema="{{ p.tema or '' }}" data-bio="{{ '' if p.posicao else (p.bio | default('', true)) }}" style="--c1:{{ c[0] }};--c2:{{ c[1] }}">
+<span class="rt">{{ foto(p.img, '', sizes='(max-width:820px) 46vw, 240px') }}</span><b>{{ nome(p.name) }}</b>{% if papel or p.role != 'Member' %}<small>{{ papel or p.role }}</small>{% endif %}</button></li>
 {% endmacro %}
 
-{% macro render_article_card(article, is_js_template=False) %}
-    {% set is_pubs = 'publications' in request.path %}
-    {% set abstract_label = 'Abstract:' if is_pubs else 'Resumo:' %}
-<div class="article-card">
-    <h3 class="article-title js-title">{{ '__TITLE__' if is_js_template else article.title }}</h3>
-    <p class="article-authors js-authors"><i>{{ '__AUTHORS__' if is_js_template else article.authors }}</i></p>
-    
-    {% if is_js_template or article.volumeTitle %}
-    <p class="article-doi js-volume" {% if is_js_template %}style="display:none;"{% endif %}>
-        <strong>Volume:</strong> <span class="js-vol-text">{{ '__VOLUME__' if is_js_template else article.volumeTitle ~ ' (' ~ article.volumeYear ~ ')' }}</span>
-    </p>
-    {% endif %}
-
-    {% if is_js_template or article.doi %}
-    <p class="article-doi js-link-wrapper" {% if is_js_template %}style="display:none;"{% endif %}>
-        <i class="fa-solid fa-link"></i> <strong>Link:</strong> <a href="{{ '__LINK__' if is_js_template else article.doi }}" target="_blank" rel="noopener" class="js-link">{{ '__LINK__' if is_js_template else article.doi }}</a>
-    </p>
-    {% endif %}
-    
-    <div class="article-actions">
-        {% if is_js_template %}
-            <a href="#" class="btn btn-primary js-pdf" target="_blank" rel="noopener" style="display:none;">
-                <i class="fa-solid fa-file-pdf"></i> PDF
-            </a>
-            <span class="btn btn-outline js-no-pdf" style="cursor: not-allowed; opacity: 0.5; display:none;">
-                <i class="fa-solid fa-file-pdf"></i> PDF Indisponível
-            </span>
-        {% else %}
-            {% set final_pdf = article.pdf_path or article.pdf_link %}
-            {% if final_pdf %}
-            <a href="{{ url_for('static', filename=final_pdf) }}" class="btn btn-primary" target="_blank" rel="noopener">
-                <i class="fa-solid fa-file-pdf"></i> PDF
-            </a>
-            {% else %}
-            <span class="btn btn-outline" style="cursor: not-allowed; opacity: 0.5;">
-                <i class="fa-solid fa-file-pdf"></i> PDF Indisponível
-            </span>
-            {% endif %}
-        {% endif %}
-    </div>
-    
-    <div class="article-details-container">
-        <div class="abstract-text collapsed js-abstract">
-            <strong>{{ abstract_label }}</strong> {{ '__ABSTRACT__' if is_js_template else (article.abstract | default('Não informado', true)) }}
-        </div>
-        <button type="button" class="btn btn-text btn-read-more">Read More <i class="fa-solid fa-chevron-down"></i></button>
-    </div>
-</div>
+{% macro render_committee_table(lista) %}
+<table class="tab com"><thead><tr><th scope="col">{{ t('Nome', 'Name') }}</th><th scope="col">{{ t('Instituição', 'Institution') }}</th></tr></thead><tbody>{% for m in lista %}<tr><td>{{ m.name }}</td><td>{{ m.institution }}</td></tr>{% endfor %}</tbody></table>
 {% endmacro %}
+
+{# Linha de publicação do LAMEC #}
+{% macro publicacao(p, resumo=True) %}
+<li data-a="{{ p.ano }}" data-t="{{ p.tipo }}"><span class="y">{{ p.ano or '' }}</span><div><h3>{{ p.title.strip().rstrip('.') }}</h3><p>{{ p.authors|replace(';', ',') }}. {{ p.tipo }}</p>{% if resumo and p.abstract %}<details><summary>{{ t('Resumo', 'Abstract') }}</summary><p>{{ p.abstract }}</p></details>{% endif %}</div><div class="l">{% if p.doi %}<a href="{{ p.doi }}">{{ 'DOI' if 'doi.org' in p.doi else 'ResearchGate' }}</a>{% endif %}{% if p.pdf_link %}<a href="{{ url_for('static', filename=p.pdf_link) }}" aria-label="PDF: {{ p.title }}">PDF</a>{% endif %}</div></li>
+{% endmacro %}
+{% macro anos(por_ano, destino='') %}
+<div class="an" style="--k:{{ por_ano|length }}" {% if not destino %}id="an" role="group" aria-label="{{ t('Filtrar por ano', 'Filter by year') }}"{% endif %}>{% for a, k in por_ano %}{% if not k %}<span class="z" style="--n:0" aria-hidden="true"><i></i><span class="c">{{ a }}</span></span>{% elif destino %}<a href="{{ destino }}#{{ a }}" style="--n:{{ k }}" aria-label="{{ a }}: {{ k }} {{ t('trabalho', 'paper') }}{{ 's' if k > 1 }}">{{ k }}<i></i><span class="c">{{ a }}</span></a>{% else %}<button type="button" data-v="{{ a }}" style="--n:{{ k }}" aria-pressed="false" aria-label="{{ a }}: {{ k }} {{ t('trabalho', 'paper') }}{{ 's' if k > 1 }}">{{ k }}<i></i><span class="c">{{ a }}</span></button>{% endif %}{% endfor %}</div>
+{% endmacro %}
+
+{# Artigo dos anais. O mesmo HTML serve de molde para o JavaScript da busca (molde=True) #}
+{% macro artigo(a, molde=False) %}
+<li><div><h3 data-c="title">{{ a.title }}</h3><p data-c="authors">{{ a.authors }}</p>{% if molde %}<p data-c="volume"></p>{% endif %}
+<details><summary>Resumo</summary><p data-c="abstract">{{ a.abstract | default('Não informado.', true) }}</p>{% if molde or (a.keywords and 'informad' not in a.keywords) %}<p data-c="keywords"><b>Palavras-chave:</b> {{ a.keywords }}</p>{% endif %}</details></div>
+<div class="l">{% if molde or a.doi %}<a data-c="doi" href="{{ a.doi or '#' }}">DOI</a>{% endif %}{% if molde or (a.pdf_path and a.pdf_path != '#') %}<a data-c="pdf" href="{{ '#' if molde else url_for('static', filename=a.pdf_path) }}">PDF</a>{% endif %}</div></li>
+{% endmacro %}
+
+{# Galeria com rolagem lateral nativa. itens = [(caminho, alt, legenda), ...] #}
+{% macro galeria(itens, rotulo) %}
+<div class="gal" role="group" aria-label="{{ rotulo }}"><ul tabindex="0">{% for f, alt, leg in itens %}<li><figure>{{ foto(f, '' if leg == alt else alt, sizes='(max-width:700px) 86vw, 640px') }}{% if leg %}<figcaption>{{ leg }}</figcaption>{% endif %}</figure></li>{% endfor %}</ul><div class="nv"><button type="button" data-ir="-1" aria-label="{{ t('Foto anterior', 'Previous photo') }}">‹</button><button type="button" data-ir="1" aria-label="{{ t('Próxima foto', 'Next photo') }}">›</button></div></div>
+{% endmacro %}
+
+{# Cartaz do SIMCOMPI: moldura, gradiente, curvas de nível e data #}
+{% macro data_simcompi(event) %}<div class="dia"><span class="fem" aria-hidden="true"></span><div><b>{{ event.day_start }}</b><b><i>{{ t('a', 'to') }}</i>{{ event.day_end }}</b><em>{{ event.month }}</em><span>{{ t('Auditório do CT<br>UFPI', 'CT Auditorium<br>UFPI, Teresina') }}</span></div></div>{% endmacro %}
+{% macro contagem(event) %}<div class="cr" data-contagem="{{ event.start_utc }}" role="timer" aria-label="{{ t('Tempo até o evento', 'Time until the event') }}"><div><span>00</span><small>{{ t('dias', 'days') }}</small></div><div><span>00</span><small>{{ t('horas', 'hours') }}</small></div><div><span>00</span><small>{{ t('minutos', 'minutes') }}</small></div><div><span>00</span><small>{{ t('segundos', 'seconds') }}</small></div></div>{% endmacro %}

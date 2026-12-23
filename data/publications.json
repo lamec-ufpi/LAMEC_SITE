@@ -20,6 +20,7 @@
     "conference_papers": [
         {
             "title": "Numerical Analysis of Surface Walls for Ground Vibration Attenuation Using the Perfectly Matched Layer Method.",
+            "linha": "solo",
             "details": "In: Proceedings of 28th International Congress of Mechanical Engineering - COBEM, 2025, Curitiba.",
             "pdf_link": "publications/rodrigues-reis-hoefel-morais-labaki-2025-numerical-analysis-of-surface-walls-for-ground-vibration-attenuation-using-the-perfectly-matched-layer-method.pdf",
             "authors": "Isadora Rodrigues de Souza, Jenario Souza dos Reis, Simone dos Santos Hoefel, Amanda Morais de Oliveira, Josué Labaki",
@@ -28,6 +29,7 @@
         },
         {
             "title": "An Ibem-fem Model Of Multiple Surface Walls For Ground Vibration Attenuation.",
+            "linha": "solo",
             "details": "In: Proceedings of 28th International Congress of Mechanical Engineering - COBEM, 2025, Curitiba.",
             "pdf_link": "publications/reis-rodrigues-hoefel-labaki-2025-an-ibem-fem-model-of-multiple-surface-walls-for-ground-vibration-attenuation.pdf",
             "authors": "Jenario Souza dos Reis Júnior, Isadora Rodrigues de Souza, Simone dos Santos Hoefel, Josué Labaki",
@@ -36,6 +38,7 @@
         },
         {
             "title": "Influence of Buried Foundations on the Ground Vibration Attenuation Performance of Surface Walls.",
+            "linha": "solo",
             "details": "In: Proceedings of XX International Symposium on Dynamic Problems of Mechanics - DINAME, 2025, Águas de Lindóia.",
             "pdf_link": "publications/reis-hoefel-labaki-2025-influence-of-buried-foundations-on-the-ground-vibration-attenuation-performance-of-surface-walls.pdf",
             "authors": "Jenario dos Santos Reis Junior, Simone dos Santos, Josue Labaki",
@@ -44,6 +47,7 @@
         },
         {
             "title": "Flexural Wave Propagation Analysis of a Locally Resonant Beam.",
+            "linha": "solo",
             "details": "In: Proceedings of XII Congresso Nacional de Engenharia Mecânica - CONEM, 2024, Fortaleza.",
             "pdf_link": "publications/reis-rodrigues-hoefel-2024-flexural-wave-propagation-analysis-of-a-locally-resonant-beam.pdf",
             "authors": "Jenario Souza dos Reis Júnior, Isadora Rodrigues de Souza, Simone dos Santos Hoefel",
@@ -52,6 +56,7 @@
         },
         {
             "title": "Analysis Comparing the Pierson-Moskowitz and Bretschneider Spectra for the Morison Equation.",
+            "linha": "offshore",
             "details": "In: Proceedings of XII Congresso Nacional de Engenharia Mecânica - CONEM, 2024, Fortaleza.",
             "pdf_link": "publications/gomes-azevedo-hoefel-2024-analysis-comparing-the-pierson-moskowitz-and-bretschneider-spectra-for-the-morison-equation.pdf",
             "authors": "Davi Kauê de Sousa Gomes, Anderson Soares da Costa Azevedo, Simone dos Santos Hoefel",
@@ -68,6 +73,7 @@
         },
         {
             "title": "Free Vibration Analysis of a Tension Leg Platform Tendon.",
+            "linha": "offshore",
             "details": "In: Proceedings of XI Congresso Nacional de Engenharia Mecânica - CONEM, 2022, Teresina.",
             "pdf_link": "publications/pereira-abreu-hoefel-2022-free-vibration-analysis-of-a-tension-leg-platform-tendon.pdf",
             "authors": "José Pereira Ramos Junior, Brendon Menezes de Abreu, Simone dos Santos Hoefel",
@@ -108,6 +114,7 @@
         },
         {
             "title": "Dynamic Displacement and Strain Fields Within Trenched Soils: Post-Processing Quantities from Indirect-BEM's Ficticious Loads.",
+            "linha": "solo",
             "details": "In: Proceedings of XL Ibero-Latin American Congress on Computational Methods in Engineering - CILAMCE, 2019, Natal.",
             "pdf_link": "publications/carneiro-labaki-hoefel-barros-2019-dynamic-displacement-and-strain-fields-within-trenched-soils-post-processing-quantities-from-indirect-bems-ficticious-loads.pdf",
             "authors": "David A. S. Carneiro, Josue Labaki, Simone S. Hoefel, and Persio L. A. Barros",
@@ -116,6 +123,7 @@
         },
         {
             "title": "Optimization of the Natural Frequencies of Euler-Bernoulli Beams.",
+            "linha": "otimizacao",
             "details": "In: Proceedings of XL Ibero-Latin American Congress on Computational Methods in Engineering - CILAMCE, 2019, Natal.",
             "pdf_link": "publications/blanche-hoefel-2019-optimization-of-the-natural-frequencies-of-euler-bernoulli-beams.pdf",
             "authors": "Juan G. Q. Blanche, Simone dos Santos Hoefel",
@@ -132,6 +140,7 @@
         },
         {
             "title": "Dynamic Analysis of a jack-up platform under axial loads.",
+            "linha": "offshore",
             "details": "In: Proceedings of Encontro Unificado de Computação do Piauí - ENUCOMPI, 2018, Floriano.",
             "pdf_link": "publications/abreu-azevedo-hoefel-2019-dynamic-analysis-of-a-jack-up-platform-under-axial-loads.pdf",
             "authors": "Brendon M. Abreu, Anderson S. Azevedo, Simone dos Santos Hoefel",
@@ -140,6 +149,7 @@
         },
         {
             "title": "Analysis of the Natural Frequencies and Mode Shape of Vibration of the Tendon of an Offshore Platform.",
+            "linha": "offshore",
             "details": "In: Proceedings of XIII Simpósio de Mecânica Computacional - SIMMEC, 2018, Vitória.",
             "pdf_link": "publications/abreu-luz-hoefel-2018-analysis-of-the-natural-frequencies-and-mode-shape-of-vibration-of-the-tendon-of-an-offshore-platform.pdf",
             "authors": "Brendon Menezes de Abreu, Bruno Ribeiro da Luz, Simone dos Santos Hoefel",
@@ -221,7 +231,7 @@
     ],
     "conference_posters":[
         {
-            "title": "Vibration Response of a Beam-Column on Pasternack Foudation",
+            "title": "Vibration Response of a Beam-Column on Pasternak Foundation",
             "details": "In: Proceedings of SIMCOMP",
             "pdf_link": "publications/cortez-siqueira-hoefel-2019-vibration-response-of-a-beam-column-on-a-pasternak-foundation.pdf",
             "authors": "Rômulo Luz Cortez; Lucas Oliveira Siqueira; Simone dos Santos Hoefel",
@@ -229,7 +239,7 @@
             "doi": ""
         },
         {
-            "title": "FREE VIBRATION OF A BEAM-COLUMN ON TWO PARAMETER ELASTIC FOUNDATION",
+            "title": "Free Vibration of a Beam-Column on Two Parameter Elastic Foundation",
             "details": "In: Proceedings of SIMCOMP",
             "pdf_link": "publications/siqueira-cortez-hoefel-2019-free-vibration-of-a-beam-column-on-two-parameter-elastic-foundation.pdf",
             "authors": "Lucas Oliveira Siqueira; Rômulo Luz Cortez; Simone dos Santos Hoefel",
@@ -237,7 +247,7 @@
             "doi": ""
         },
         {
-            "title": "FREE VIBRATION ANALYSIS OF A ROTATING TAPERED BEAM",
+            "title": "Free Vibration Analysis of a Rotating Tapered Beam",
             "details": "In: Proceedings of SIMCOMP",
             "pdf_link": "publications/blanche-hoefel-2019-free-vibration-of-a-rotating-tapered-beam.pdf",
             "authors": "Juan Gabriel Queiroz Blanche; Simone dos Santos Hoefel",
@@ -245,7 +255,7 @@
             "doi": ""
         },
         {
-            "title": "NONLOCAL FINITE ELEMENT ANALISYS OF EULER-BERNOULLI NANOBEAMS",
+            "title": "Nonlocal Finite Element Analysis of Euler-Bernoulli Nanobeams",
             "details": "In: Proceedings of SIMCOMP",
             "pdf_link": "publications/siqueira-hoefel-2019-nonlocal-finite-element-analysis-of-euler-bernoulli-nanobeams.pdf",
             "authors": "Aldemar Pontes de Siqueira Neto; Simone dos Santos Hoefel",
@@ -254,6 +264,7 @@
         },
         {
             "title": "Passive Mitigation of Vibration Frequencies on Offshore Structures",
+            "linha": "offshore",
             "details": "In: Proceedings of II SIMCOMPI",
             "pdf_link": "publications/melo-viveiros-hoefel-2025-passive-mitigation-of-vibration-frequencies-on.pdf",
             "authors": "Thierry Miqueias Melo Madeira; Dário Carvalho Viveiros; Simone dos Santos Hoefel",
@@ -262,6 +273,7 @@
         },
         {
             "title": "Periodic Structures for Vibration Attenuation in Tracks",
+            "linha": "solo",
             "details": "In: Proceedings of II SIMCOMPI",
             "pdf_link": "publications/brandao-reis-hoefel-2025-periodic-structures-for-vibration-attenuation-in-tracks.pdf",
             "authors": "Iasmim Brandão Leal; Jenario Souza dos Reis Junior; Simone dos Santos Hoefel",
@@ -270,6 +282,7 @@
         },
         {
             "title": "Numerical Modeling Of Partially Submerged Beam-column",
+            "linha": "offshore",
             "details": "In: Proceedings of II SIMCOMPI",
             "pdf_link": "publications/gomes-hoefel-2025-numerical-modeling-of-partially-submerged-beam-column.pdf",
             "authors": "Davi Kauê de Sousa Gomes; Simone dos Santos Hoefel",
@@ -278,6 +291,7 @@
         },
         {
             "title": "Periodic Surface Walls for Ground Vibration Attenuation",
+            "linha": "solo",
             "details": "In: Proceedings of II SIMCOMPI",
             "pdf_link": "publications/reis-hoefel-labaki-2025-periodic-surface-walls-for-ground-vibration-attenuation.pdf",
             "authors": "Jenario Souza dos Reis Junior; Simone dos Santos Hoefel; Josué Labaki",
@@ -286,6 +300,7 @@
         },
         {
             "title": "Wave Propagation in Periodic Railway Tracks",
+            "linha": "solo",
             "details": "In: Proceedings of II SIMCOMPI",
             "pdf_link": "publications/rodrigues-hoefel-2025-wave-propagation-in-periodic-railway-tracks-lateral-and-vertical-bending-analysis.pdf",
             "authors": "Isadora Rodrigues de Souza; Simone dos Santos Hoefel",
@@ -293,7 +308,7 @@
             "doi": ""
         },
         {
-            "title": "ANÁLISE DE VIBRAÇÃO DESACOPLADA DE FLEXÃO DE UMA VIGA DE EULER-BERNOULLI EM ROTAÇÃO",
+            "title": "Análise de Vibração Desacoplada de Flexão de uma Viga de Euler-Bernoulli em Rotação",
             "details": "In: Proceedings of XXVII SEMINARIO DE INICIAÇÃO CIENTÍFICA-UFPI",
             "pdf_link": "publications/ribeiro-hoefel-2019-analise-de-vibracao-desacoplada-de-flexao-de-uma-viga-de-euler-bernoulli-em-rotacao.pdf",
             "authors": "Bruno Ribeiro da Luz; Simone dos Santos Hoefel",
@@ -301,7 +316,8 @@
             "doi": ""
         },
         {
-            "title": "MODELAGEM DE ESTRUTURAS OFFSHORE",
+            "title": "Modelagem de Estruturas Offshore",
+            "linha": "offshore",
             "details": "In: Proceedings of XXVII SEMINARIO DE INICIAÇÃO CIENTÍFICA-UFPI",
             "pdf_link": "publications/abreu-hoefel-2019-modelagem-de-estruturas-offshore.pdf",
             "authors": "Brendon Menezes de Abreu; Simone dos Santos Hoefel",

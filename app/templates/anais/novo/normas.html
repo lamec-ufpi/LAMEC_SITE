@@ -1,0 +1,6 @@
+{% extends "anais/novo/layout.html" %}
+{% from "components/macros.html" import ico %}
+{% block title %}Anais do SIMCOMPI - Normas para publicação{% endblock %}
+{% block proceedings_content %}
+<div class="d2"><h1>Normas para publicação</h1><div class="texto p18"><p>Os autores devem seguir rigorosamente as diretrizes de formatação dos modelos oficiais. O descumprimento das regras pode resultar em rejeição automática pelo comitê científico.</p><h2>Modelos em Word e LaTeX</h2><p>O pacote completo traz as diretrizes de formatação e os modelos oficiais para publicação nos anais do evento.</p><div class="acoes"><a class="bt p" href="{{ url_for('static', filename='simcompi-templates/TEMPLATES_SIMCOMPI27.zip') }}" download>Baixar pacote completo, ZIP {{ ico('b') }}</a><a class="lk" href="{{ url_for('proceedings.submissions') }}">Prazos de submissão {{ ico() }}</a></div></div></div>
+{% endblock %}

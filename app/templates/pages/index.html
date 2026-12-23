@@ -1,139 +1,38 @@
 {% extends "components/base.html" %}
-{% block title %}LAMEC - Laboratório de Métodos de Modelagem Computacional{% endblock %}
-
+{% from "components/macros.html" import ico, foto, publicacao, anos, data_simcompi %}
+{% block title %}LAMEC - {{ t('Laboratório de Métodos de Modelagem Computacional', 'Laboratory of Computational Modeling Methods') }}{% endblock %}
 {% block content %}
-    <div class="css-slider">
-        <header class="slide" style="background-image: url('{{ url_for('static', filename='images/backgrounds/home/home-horizontal-banner-1.jpg') }}');">
-            <div class="hero-content">
-                <h1>LAMEC</h1>
-                <p>LABORATÓRIO DE MÉTODOS<br>DE MODELAGEM<br>COMPUTACIONAL</p>
-            </div>
-            <div class="slider-nav">
-                <a><i class="fa-solid fa-angle-left"></i></a>
-                <a><i class="fa-solid fa-angle-right"></i></a>
-            </div>
-        </header>
+<section class="he" id="inicio" data-palco3d><div class="w"><div class="g">
+<div><h1>{{ t('Modelagem computacional para problemas reais de engenharia', 'Computational modeling for real engineering problems') }}</h1>
+<p class="l">{{ t('O LAMEC ensina e pesquisa simulação numérica na Universidade Federal do Piauí, com foco nas indústrias ferroviária e offshore.', 'LAMEC teaches and researches numerical simulation at the Federal University of Piauí, Brazil, with a focus on the railway and offshore industries.') }}</p>
+<div class="acoes"><a class="bt p" href="#pesquisa">{{ t('Ver as pesquisas', 'See the research') }} {{ ico() }}</a><a class="bt" href="{{ url_for('main.about') }}#admissao">{{ t('Quero participar', 'I want to join') }} {{ ico() }}</a></div></div>
+<div class="cam3" data-camaleao="{{ url_for('static', filename='js/camaleao3d.json') }}{{ versao }}" data-rotulo="{{ t('Camaleão da logo do LAMEC em 3D. Arraste para girar ou dobrar.', 'The chameleon from the LAMEC logo in 3D. Drag to turn or bend it.') }}">{% include "components/_camaleao.svg" %}
+<div class="mando"><div class="cores" role="group" aria-label="{{ t('Cores do camaleão', 'Chameleon colours') }}">{% for n, c in [(t('Cores da logo', 'Logo colours'), 'conic-gradient(#2C77B7 0 20%,#2DA379 0 40%,#D3C846 0 60%,#D68029 0 80%,#E24040 0)'), (t('Folhagem', 'Leaves'), 'linear-gradient(135deg,#A9C94A,#20722A)'), (t('Brasa', 'Embers'), 'linear-gradient(135deg,#D3C846,#E24040 70%)'), (t('Mar', 'Sea'), 'linear-gradient(135deg,#58E6C3,#2C3C97)')] %}<button type="button" data-tema="{{ loop.index0 }}" aria-pressed="{{ 'true' if loop.first else 'false' }}" aria-label="{{ n }}" title="{{ n }}"><i style="background:{{ c }}"></i></button>{% endfor %}</div><label class="desliza"><span>{{ t('Espalhar', 'Scatter') }}</span><input type="range" min="0" max="100" value="0" data-espalha></label></div></div>
+</div><div class="f"><span>{{ t('Centro de Tecnologia, UFPI', 'Technology Center, UFPI') }}</span><span>{{ t('Teresina, Piauí, Brasil', 'Teresina, Piauí, Brazil') }}</span></div></div></section>
 
-        <header class="slide" style="background-image: url('{{ url_for('static', filename='images/backgrounds/home/povo_bull.jpg') }}');">
-            <div class="hero-content">
-                <h1>BULL RACING FSAE</h1>
-            </div>
-            <div class="slider-nav">
-                <a><i class="fa-solid fa-angle-left"></i></a>
-                <a><i class="fa-solid fa-angle-right"></i></a>
-            </div>
-        </header>
+<section class="ci" id="about">{{ foto('images/simcompi/simcompi_2/slide/pessoas-assistindo-o-ii-simcompi.jpg', t('Estudantes atentos na plateia do II SIMCOMPI', 'Students in the audience at the second SIMCOMPI'), sizes='100vw') }}
+<div class="w"><h2>{{ t('Problemas complexos pedem gente curiosa.', 'Complex problems need curious people.') }}</h2><div class="q"><p>{{ t('O LAMEC forma graduandos da UFPI para modelar, simular e resolver engenharia de verdade. Aqui a nota não é critério de entrada: contam a paixão e a persistência.', 'LAMEC trains UFPI undergraduates to model, simulate and solve real engineering. Grades are not an entry requirement here: passion and persistence are what count.') }}</p><div class="acoes"><a class="bt" href="{{ url_for('main.about') }}">{{ t('Conhecer o laboratório', 'About the lab') }} {{ ico() }}</a></div></div></div></section>
+<section class="b curto fundo2"><div class="w fa"><div><small>{{ t('Setores', 'Industries') }}</small>{{ t('Indústrias ferroviária e offshore', 'Railway and offshore') }}</div><div><small>{{ t('Coordenação', 'Head of the lab') }}</small>{{ t('Profa. Dra. Simone dos Santos Hoefel, fundadora', 'Prof. Simone dos Santos Hoefel, founder') }}</div><div><small>{{ t('Colaborações', 'Collaborations') }}</small>{{ t('USP, UNICAMP, UnB e UFSM, entre outras', 'USP, UNICAMP, UnB and UFSM, among others') }}</div><div><small>{{ t('Vínculo', 'Affiliation') }}</small>{{ t('Centro de Tecnologia da UFPI, iniciação científica', 'UFPI Technology Center, undergraduate research') }}</div></div></section>
 
-        <header class="slide" style="background-image: url('{{ url_for('static', filename='images/backgrounds/home/fire-background.jpg') }}');">
-            <div class="hero-content">
-                <h1>PROJETO FAÍSCA</h1>
-            </div>
-            <div class="slider-nav">
-                <a><i class="fa-solid fa-angle-left"></i></a>
-                <a><i class="fa-solid fa-angle-right"></i></a>
-            </div>
-        </header>
-    </div>
+<section class="b pq" id="pesquisa"><div class="w"><h2>{{ t('Linhas de pesquisa', 'Research areas') }}</h2>
+<div class="g" data-palco><div class="guias" role="group" aria-label="{{ t('Linhas de pesquisa', 'Research areas') }}" data-guias hidden></div><div class="lins">{% for l in linhas %}<details class="lin" name="linhas" id="l-{{ l.id }}" data-sim="{{ l.simulacao }}" data-src="{{ url_for('static', filename='js/sim/' ~ l.simulacao ~ '.js') }}{{ versao }}"{% if loop.first %} open{% endif %}><summary>{{ l.nome }}</summary>
+<div class="mi">{% for p in l.descricao %}<p>{{ p }}</p>{% endfor %}
+{% if l.trabalhos %}<h3>{{ t('Trabalhos nesta linha', 'Papers in this area') }}</h3><ul>{% for p in l.trabalhos[:3] %}<li><a href="{{ p.doi or url_for('static', filename=p.pdf_link) }}"><b>{{ p.title.strip().rstrip('.') }}</b><span>{{ p.ano or '' }}</span></a></li>{% endfor %}</ul><a class="lk curto" href="{{ url_for('main.publications') }}">{% if l.trabalhos|length > 1 %}{{ t('Ver os', 'See the') }} {{ l.trabalhos|length }} {{ t('trabalhos', 'papers') }}{% else %}{{ t('Ver o trabalho', 'See the paper') }}{% endif %} {{ ico() }}</a>{% if l.trabalhos|length > 3 %}<a class="lk longo" href="{{ url_for('main.publications') }}">{{ t('Mais', 'See') }} {{ l.trabalhos|length - 3 }} {{ t('nas publicações', 'more in publications') }} {{ ico() }}</a>{% endif %}
+{% else %}<a class="lk" href="{{ url_for('main.about') }}#admissao">{{ t('Quero pesquisar nesta linha', 'I want to work on this') }} {{ ico() }}</a>{% endif %}</div></details>{% endfor %}</div>
+<div class="dir"><div class="tela"><div class="qd"><canvas role="img"></canvas></div><div class="ct"><button type="button" class="toca" data-toca hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/><path class="r" d="M8 4.6 19 12 8 19.4z"/></svg></button><label class="desliza"><span data-rotulo></span><input type="range" min="0" max="1000" value="0" data-slider></label><div class="opcoes" role="group" data-opcoes hidden></div></div><div class="le"><p class="diz" data-texto>{{ t('As simulações precisam de JavaScript ligado.', 'The simulations need JavaScript turned on.') }}</p><p class="escala" data-escala hidden><b></b><span></span><i></i><span></span></p></div></div></div></div></div></section>
 
-    <section class="intro-section container">
-        <div class="intro-box">
-            <p>The Laboratory of Computational Modeling Methods (LAMEC), affiliated with the Technology Center (CT) at the Federal University of Piauí (UFPI), is an institutional space dedicated to teaching, research, and academic development. It focuses on advanced studies and the qualification of students through scientific initiation programs. The laboratory specializes in analyzing and solving complex engineering problems, with an emphasis on computational modeling and simulation applied to the railway and offshore industries, contributing to scientific knowledge and technological advancement in these fields.</p>
-            <br>
-            <p>Our mission is to foster the development of undergraduate students by providing a solid scientific and technical foundation, stimulating critical thinking, intellectual autonomy, and engagement with high-level research.</p>
-        </div>
-    </section>
-    
-    <br>
-   
-    <section class="features-section container" id="about">
-        <div class="feature-row">
-            <div class="feature-image logo-large">
-                <img src="{{ url_for('static', filename='images/brand/lamec-logo.png') }}" alt="LAMEC Logo" style="max-width: 80%;">
-            </div>
-            <div class="feature-text dark-card">
-                <h3>About LAMEC</h3>
-                <p>The LAMEC - Laboratory of Computational Modeling Methods is a space dedicated to the academic and scientific training of undergraduate students, linked to the Technology Center at the Federal University of Piauí (UFPI)...</p>
-            </div>
-        </div>
-        <div class="feature-row reverse">
-            <div class="feature-image placeholder-img" data-background-image="url('{{ url_for('static', filename='images/backgrounds/home1.jpg') }}')"></div>
-            <div class="feature-text dark-card">
-                <h3>Research Topics</h3>
-                <p>LAMEC develops projects in areas such as dynamic analysis of offshore structures, soil-structure interaction, and fluid-structure interaction. Furthermore, the lab strongly encourages scientific production...</p>
-            </div>
-        </div>
-        <div class="feature-row">
-            <div class="feature-image placeholder-img" data-background-image="url('{{ url_for('static', filename='images/backgrounds/home2.jpg') }}')"></div>
-            <div class="feature-text dark-card">
-                <h3>Knowledge Building</h3>
-                <p>At LAMEC, students are challenged to solve real engineering problems using tools such as computational modeling, structural analysis, numerical simulations, and the development of innovative solutions...</p>
-            </div>
-        </div>
-        <div class="feature-row reverse">
-            <div class="feature-image placeholder-img" data-background-image="url('{{ url_for('static', filename='images/backgrounds/home3.jpg') }}')"></div>
-            <div class="feature-text dark-card">
-                <h3>External Relations and Collab</h3>
-                <p>One of LAMEC's great differentials is the direct collaboration with professors and researchers from top-tier universities in Brazil and abroad, such as USP, UNICAMP, UnB, and UFSM, among others...</p>
-            </div>
-        </div>
-    </section>
-    
-    <br>
-   
-    <section class="quote-section container text-center">
-        <p class="quote">"LAMEC's mission goes far beyond technical training. The lab is also a space for personal growth, autonomy building, and the development of a scientific and critical mindset..."</p>
-        <a href="{{ url_for('main.about') }}" class="btn btn-primary">Read More &rarr;</a>
-    </section>
-    
-    <br>
+<section class="b claro" id="publicacoes"><div class="w"><div class="ca" style="align-items:center"><h2>{{ t('Publicações', 'Publications') }}</h2><div class="acoes" style="justify-content:flex-end"><a class="bt" href="{{ url_for('main.publications') }}">{{ t('Buscar em todas', 'Search all') }} {{ ico() }}</a></div></div>
+{{ anos(por_ano, url_for('main.publications')) }}<ul class="ar">{% for p in pubs[:4] %}{{ publicacao(p, False) }}{% endfor %}</ul></div></section>
 
-    <section class="projects-section container" style="padding-left: 0; padding-right: 0;">
-        <div class="project-card" style="background-image: url('{{ url_for('static', filename='images/backgrounds/home/fem-mesh-background.png') }}');">
-            <div class="project-content">
-                <h2>III SIMCOMPI</h2>
-                <p class="small">The next edition of the Symposium on Computational Modeling in Science and Technology in Piauí will take place from {{ event.dates_label }}.</p>
-                <a href="{{ url_for('proceedings.simcompi') }}" class="btn btn-primary">Read More &rarr;</a>
-            </div>
-        </div>
-        <div class="project-card dark-red-bg" style="background-image: url('{{ url_for('static', filename='images/backgrounds/home/fire-background.jpg') }}');">
-            <div class="project-content">
-                <h2 style="color: white;">PROJETO FAÍSCA</h2>
-                <p class="small">Project Faisca promoting the participation, leadership, and innovation of women in Mechanical Engineering and STEM.</p>
-                <a href="{{ url_for('main.faisca') }}" class="btn btn-primary">Read More &rarr;</a>
-            </div>
-        </div>
-    </section>
+<section id="simcompi"><div class="cz"><span class="fem" aria-hidden="true"></span><div class="mo"><canvas data-contornos aria-hidden="true"></canvas><div class="g"><div><p class="tema">{{ t('Universidade e indústria: pesquisa aplicada e inovação. Um espaço para aproximar ciência, engenharia e desafios reais da indústria.', 'University and industry: applied research and innovation. A place to bring science, engineering and real industrial challenges together.') }}</p><h2 class="oculto">III SIMCOMPI</h2>{{ foto('images/simcompi/simcompi_3/logo-horizonta-iii-simcompi.png', t('SIMCOMPI, III Simpósio de Modelagem Computacional em Ciência e Tecnologia do Piauí', 'SIMCOMPI, third Symposium on Computational Modeling in Science and Technology of Piauí'), 'lgs', '(max-width:860px) 88vw, 760px') }}<div class="acoes"><a class="bt p" href="{{ url_for('proceedings.simcompi') }}">{{ t('Entrar no site do evento', 'Go to the event site') }} {{ ico() }}</a><a class="lk" href="{{ url_for('proceedings.submissions') }}">{{ t('Submissões', 'Submissions') }} {{ ico() }}</a><a class="lk" href="{{ url_for('proceedings.proceedings_index') }}">{{ t('Anais, ISSN 3086-7940', 'Proceedings, ISSN 3086-7940') }} {{ ico() }}</a></div></div>{{ data_simcompi(event) }}</div></div></div></section>
 
-    <br>
+<section class="ex" id="extensao"><div class="g">
+<article class="t-bull">{{ foto('images/extension/bull/geral/oficina.jpg', t('Carro da Bull Racing na oficina', 'Bull Racing car in the workshop'), 'f', '(max-width:800px) 100vw, 50vw') }}{{ foto('images/brand/bullracing-logo.png', 'Bull Racing', 'l', '240px') }}<h2 class="oculto">Bull Racing</h2><p>{{ t('A única equipe de Fórmula SAE do Piauí. Os estudantes projetam, fabricam, montam e testam o carro.', 'The only Formula SAE team in Piauí. Students design, manufacture, assemble and test the car.') }}</p><a class="bt" href="{{ url_for('main.bull_racing') }}">{{ t('Conhecer a Bull', 'Meet Bull Racing') }} {{ ico() }}</a></article>
+<article class="t-faisca"><canvas data-faiscas aria-hidden="true"></canvas>{{ foto('images/brand/faisca-logo.png', 'Projeto Faísca', 'l', '240px') }}<h2 class="oculto">{{ t('Projeto Faísca', 'Projeto Faísca') }}</h2><p>{{ t('Mais mulheres na Engenharia Mecânica, com apoio, inspiração e representatividade.', 'More women in Mechanical Engineering, with support, inspiration and representation.') }}</p><a class="bt" href="{{ url_for('main.faisca') }}">{{ t('Conhecer o Faísca', 'Meet Projeto Faísca') }} {{ ico() }}</a></article></div></section>
 
-    <section class="contact-section" id="contact">
-        <div class="contact-grid">
-            <div class="contact-info dark-card">
-                <p>We are here to assist you with any questions or information you may need. Please feel free to reach out to us through any of the contact methods below.</p>
-                
-                <h4>Contact us by e-mail</h4>
-                <p>lamec@ufpi.edu.br</p>
-                
-                <h4>Address</h4>
-                <p>Laboratório de Métodos de Modelagem Computacional<br>
-                Universidade Federal do Piauí (UFPI)<br>
-                Campus Universitário Ministro Petrônio Portella<br>
-                Ininga, Teresina - PI, 64049-550. Brasil.</p> 
-                
-                <h4>Office Hours</h4>
-                <p>Monday - Friday: 9:00 AM - 5:00 PM<br>Saturday - Sunday: Closed</p>
+<section class="claro"><div class="fx" aria-hidden="true" data-sorteio="8">{% for p in pessoas %}<span class="rt"{% if loop.index > 8 %} hidden{% endif %}>{{ foto(p.img, '', sizes='(max-width:760px) 25vw, 13vw') }}</span>{% endfor %}</div><div class="b curto"><div class="w d2 meio"><h2>{{ t('De Teresina para Delft, Leuven, Bari, Campinas e São Paulo', 'From Teresina to Delft, Leuven, Bari, Campinas and São Paulo') }}</h2><div><p class="p18">{{ t('Quem passa pelo LAMEC segue pesquisando em universidades daqui e de fora, ou leva a modelagem para a indústria.', 'People who come through LAMEC go on to research at universities in Brazil and abroad, or take modeling into industry.') }}</p><div class="acoes" style="margin-top:22px"><a class="bt" href="{{ url_for('people.alumni') }}">{{ t('Egressos', 'Alumni') }} {{ ico() }}</a><a class="bt" href="{{ url_for('people.research_team') }}">{{ t('Equipe atual', 'Current team') }} {{ ico() }}</a></div></div></div></div></section>
 
-                <h4>Contact the Boss</h4>
-                <p>simone.santos@ufpi.edu.br</p>
-
-                <div class="social-icons">
-                    <a href="https://www.instagram.com/lamec.ufpi" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <div class="map-container">
-        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3974.285264304419!2d-42.802392788088454!3d-5.057437494898058!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x78e39004998a887%3A0xe5acf85cba06c84f!2sLAMEC%20-%20Laborat%C3%B3rio%20de%20M%C3%A9todos%20de%20Modelagem%20Computacional!5e0!3m2!1spt-BR!2sbr!4v1789226196109!5m2!1spt-BR!2sbr" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-    </div>
+<section class="b cn" id="contact"><div class="w"><img class="fig" src="{{ url_for('static', filename='images/brand/lamec/lamec-simbolo-mono-branco.svg') }}" alt="" loading="lazy" style="position:absolute"><h2>{{ t('Venha conversar com o laboratório', 'Come and talk to the lab') }}</h2>
+<div class="g"><div><h3>{{ t('E-mail', 'Email') }}</h3><p><a href="mailto:lamec@ufpi.edu.br">lamec@ufpi.edu.br</a></p><p style="margin-top:14px">{{ t('Coordenação', 'Head of the lab') }}<br><a href="mailto:simone.santos@ufpi.edu.br">simone.santos@ufpi.edu.br</a></p></div><div><h3>{{ t('Endereço', 'Address') }}</h3><p>{{ t('Campus Universitário Ministro Petrônio Portella, Ininga<br>Teresina, PI, 64049-550', 'Campus Universitário Ministro Petrônio Portella, Ininga<br>Teresina, PI, 64049-550, Brazil') }}</p><a class="lk" href="https://maps.google.com/?cid=16549875807821416527">{{ t('Abrir no mapa', 'Open in maps') }} {{ ico() }}</a></div><div><h3>{{ t('Atendimento', 'Opening hours') }}</h3><p>{{ t('Segunda a sexta, das 9h às 17h<br>Fechado aos sábados e domingos', 'Monday to Friday, 9 am to 5 pm<br>Closed on Saturdays and Sundays') }}</p><a class="lk" href="https://www.instagram.com/lamec.ufpi">@lamec.ufpi {{ ico() }}</a></div></div></div></section>
 {% endblock %}
+{% block extra_js %}<script src="{{ url_for('static', filename='js/simulacoes.js') }}{{ versao }}"></script><script src="{{ url_for('static', filename='js/enfeites.js') }}{{ versao }}"></script><script src="{{ url_for('static', filename='js/camaleao3d.js') }}{{ versao }}"></script>{% endblock %}
