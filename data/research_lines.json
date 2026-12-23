@@ -1,0 +1,72 @@
+[
+  {
+    "id": "solo",
+    "nome": "Solo-estrutura e metamateriais",
+    "nome_en": "Soil-structure and metamaterials",
+    "descricao": [
+      "Obras, trens e tráfego fazem o solo vibrar, e a vibração chega a prédios e equipamentos sensíveis.",
+      "Aqui se estuda como solo e estrutura respondem juntos, e como fileiras de muros na superfície, repetidas no espaçamento certo, viram um metamaterial que enfraquece a onda."
+    ],
+    "descricao_en": [
+      "Construction, trains and traffic make the ground vibrate, and that vibration reaches buildings and sensitive equipment.",
+      "This area studies how soil and structure respond together, and how rows of surface walls, repeated at the right spacing, become a metamaterial that weakens the wave."
+    ],
+    "simulacao": "ondas"
+  },
+  {
+    "id": "offshore",
+    "nome": "Offshore e multifísica",
+    "nome_en": "Offshore and multiphysics",
+    "descricao": [
+      "Plataformas, tendões e torres eólicas no mar recebem ondas o tempo todo. A água empurra, a estrutura se move e a carga muda.",
+      "Esta linha calcula fluido e estrutura juntos e busca formas passivas de reduzir a vibração."
+    ],
+    "descricao_en": [
+      "Platforms, tendons and wind towers at sea are hit by waves all the time. The water pushes, the structure moves and the load changes.",
+      "This area computes fluid and structure together and looks for passive ways to reduce vibration."
+    ],
+    "simulacao": "torre"
+  },
+  {
+    "id": "otimizacao",
+    "nome": "Otimização topológica",
+    "nome_en": "Topology optimization",
+    "descricao": [
+      "Dada uma carga e uma quantidade de material, qual é a forma mais rígida?",
+      "A cada etapa, os elementos finitos que trabalham pouco saem. No fim sobra só o caminho que a força usa."
+    ],
+    "descricao_en": [
+      "Given a load and an amount of material, what is the stiffest shape?",
+      "At each step, the finite elements that do little work are removed. In the end, only the path the force uses is left."
+    ],
+    "simulacao": "topologia"
+  },
+  {
+    "id": "taludes",
+    "nome": "Estabilidade de taludes",
+    "nome_en": "Slope stability",
+    "descricao": [
+      "Uma encosta rompe quando o solo perde resistência, muitas vezes por causa da chuva.",
+      "Esta linha analisa maciços de solo e de rocha no computador para medir o risco e evitar a ruptura."
+    ],
+    "descricao_en": [
+      "A slope fails when the soil loses strength, often because of rain.",
+      "This area analyzes soil and rock masses on the computer to measure the risk and prevent failure."
+    ],
+    "simulacao": "talude"
+  },
+  {
+    "id": "elastomeros",
+    "nome": "Modelagem de elastômeros",
+    "nome_en": "Elastomer modeling",
+    "descricao": [
+      "Borrachas esticam várias vezes o próprio tamanho e voltam. Os modelos lineares não servem para isso.",
+      "Esta linha simula materiais hiperelásticos para prever onde a peça se deforma mais."
+    ],
+    "descricao_en": [
+      "Rubber stretches to several times its size and comes back. Linear models do not work for that.",
+      "This area simulates hyperelastic materials to predict where a part deforms most."
+    ],
+    "simulacao": "borracha"
+  }
+]

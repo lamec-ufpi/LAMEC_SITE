@@ -1,11 +1,4 @@
 {% extends "components/base.html" %}
+{% from "components/macros.html" import ico %}
 {% block title %}LAMEC - Página não encontrada{% endblock %}
-
-{% block content %}
-<main class="container" style="text-align: center; padding: 100px 20px; min-height: 60vh;">
-    <h1 style="font-size: 5rem; color: var(--color-primary); margin-bottom: 10px;">404</h1>
-    <h2 style="color: var(--color-secondary); margin-bottom: 30px;">Página não encontrada</h2>
-    <p style="margin-bottom: 40px; font-size: 1.1rem;">A página que você tentou acessar não existe ou foi movida.</p>
-    <a href="{{ url_for('main.index') }}" class="btn btn-primary"><i class="fa-solid fa-arrow-left"></i> Voltar para a Home</a>
-</main>
-{% endblock %}
+{% block content %}<section class="cb" style="min-height:62vh"><div class="w"><h1>Página não encontrada</h1><p>O endereço que você tentou abrir não existe ou mudou de lugar.</p><p lang="en">This page does not exist or has moved.</p><div class="acoes" style="margin-top:30px"><a class="bt p" href="{{ url_for('main.index') }}">Voltar para o início {{ ico() }}</a></div></div></section>{% endblock %}

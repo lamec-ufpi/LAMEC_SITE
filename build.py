@@ -16,7 +16,11 @@ freezer = Freezer(app)
 
 @freezer.register_generator
 def dynamic_routes():
-    yield 'main.bull_racing', {}
+    # Páginas do site em português e em inglês (/en/ no fim)
+    from app.idioma import paginas_em_ingles
+    for endpoint in paginas_em_ingles(app):
+        for lang in ('pt', 'en'): yield endpoint, {'lang': lang}
+
     # Injeta a geração de URLs dinâmicas para os Anais (Volumes)
     from app.data.loader import load_proceedings_all
     from app.config import EVENT
@@ -32,6 +36,8 @@ def dynamic_routes():
     yield 'main.not_found', {}
 
 if __name__ == '__main__':
+    from app.imagens import gerar
+    gerar()
     print("Iniciando build estático determinístico para /dist ...")
     freezer.freeze()
     print("Build finalizado com sucesso!")

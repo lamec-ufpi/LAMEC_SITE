@@ -1,6 +1,7 @@
 import json
 from pathlib import Path
 from .schemas import validate_article
+from ..idioma import traduz
 
 # Aponta para a pasta /data na raiz do projeto
 DATA_DIR = Path(__file__).parent.parent.parent / "data"
@@ -8,7 +9,7 @@ DATA_DIR = Path(__file__).parent.parent.parent / "data"
 def _load_json(filename: str) -> dict:
     path = DATA_DIR / filename
     if path.exists():
-        return json.loads(path.read_text(encoding="utf-8"))
+        return traduz(json.loads(path.read_text(encoding="utf-8")))
     return {}
 
 def load_team() -> list: return _load_json("team.json").get("research_team", [])
@@ -17,6 +18,7 @@ def load_professional() -> list: return _load_json("team.json").get("professiona
 def load_memoriam() -> list: return _load_json("team.json").get("in_memoriam", [])
 def load_committees() -> dict: return _load_json("event_info.json").get("committees", {})
 def load_publications() -> dict: return _load_json("publications.json")
+def load_research_lines() -> list: return _load_json("research_lines.json") or []
 def load_event_info() -> dict: return _load_json("event_info.json")
 def load_bull_racing() -> dict: return _load_json("bull_racing.json")
 

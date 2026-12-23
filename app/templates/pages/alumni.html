@@ -1,75 +1,13 @@
 {% extends "components/base.html" %}
-{% block title %}LAMEC - Alumni{% endblock %}
-
+{% from "components/macros.html" import ico, pessoa %}
+{% block title %}LAMEC - {{ t('Egressos', 'Alumni') }}{% endblock %}
+{% block desc %}{{ t('Onde estão os egressos do LAMEC da UFPI: universidades no Brasil e no exterior e empresas.', 'Where LAMEC UFPI alumni are now: universities in Brazil and abroad, and companies.') }}{% endblock %}
 {% block content %}
-    <header class="page-header">
-        <h1>Alumni & Career</h1>
-    </header>
-
-    <main class="container" style="margin-top: 60px;">
-        
-        <h2 class="section-title"><span>ALUMNI</span></h2>
-        <section class="team-grid">
-            {% for member in alumni %}
-            <div class="member-card modal-trigger" 
-                 data-name="{{ member.name }}" 
-                 data-role="{{ member.role }}"
-                 data-img="{{ url_for('static', filename=member.img) }}"
-                 data-lattes="{{ member.lattes }}"
-                 data-bio="{{ member.bio }}">
-                <div class="member-photo" style="background-image: url('{{ url_for('static', filename=member.img) }}');"></div>
-                <div class="member-name-banner">{{ member.name }}</div>
-            </div>
-            {% endfor %}
-        </section>
-
-        <h2 class="section-title"><span>PROFESSIONAL CAREER</span></h2>
-        <section class="team-grid">
-            {% for member in professional %}
-            <div class="member-card modal-trigger" 
-                 data-name="{{ member.name }}" 
-                 data-role="{{ member.role }}"
-                 data-img="{{ url_for('static', filename=member.img) }}"
-                 data-lattes="{{ member.lattes }}"
-                 data-bio="{{ member.bio }}">
-                <div class="member-photo" style="background-image: url('{{ url_for('static', filename=member.img) }}');"></div>
-                <div class="member-name-banner">{{ member.name }}</div>
-            </div>
-            {% endfor %}
-        </section>
-
-        <h2 class="section-title"><span>IN MEMORIAM</span></h2>
-        <section class="team-grid">
-            {% for member in memoriam %}
-            <div class="member-card modal-trigger" 
-                 data-name="{{ member.name }}" 
-                 data-role="{{ member.role }}"
-                 data-img="{{ url_for('static', filename=member.img) }}"
-                 data-lattes="{{ member.lattes }}"
-                 data-bio="{{ member.bio }}">
-                <div class="member-photo" style="background-image: url('{{ url_for('static', filename=member.img) }}');"></div>
-                <div class="member-name-banner">{{ member.name }}</div>
-            </div>
-            {% endfor %}
-        </section>
-
-    </main>
-
-    <!-- Modal Pessoas -->
-    <div class="modal-overlay" id="teamModal">
-        <div class="modal-content">
-            <button class="close-btn" id="closeModal">&times;</button>
-            <div class="modal-body">
-                <div class="modal-img-container" id="modalImg"></div>
-                <div class="modal-text">
-                    <h3 id="modalName">Nome</h3>
-                    <div class="modal-role" id="modalRole">Função</div>
-                    <div class="modal-bio" id="modalBio">Resumo</div>
-                    <a target="_blank" class="btn btn-primary" id="modalLattes">
-                        <i class="fa-solid fa-link"></i> Acessar Perfil / Lattes
-                    </a>
-                </div>
-            </div>
-        </div>
-    </div>
+<section class="cb"><div class="w"><h1>{{ t('De Teresina para o mundo', 'From Teresina to the world') }}</h1><p>{{ t('Onde estão as pessoas que passaram pelo LAMEC. Toque numa foto para abrir o minicurrículo.', 'Where the people who came through LAMEC are now. Tap a photo to open a short bio.') }}</p></div></section>
+<section class="claro" style="padding:0 var(--lado) clamp(40px,6vw,90px)"><div class="w">
+<ul class="pes" style="padding:clamp(30px,4vw,52px) 0">{% for m in alumni + professional %}{{ pessoa(m, loop.index0) }}{% endfor %}</ul>
+{% if memoriam %}<div class="gp"><div><h2>In memoriam</h2></div><ul class="pes">{% for m in memoriam %}{{ pessoa({'name': m.name, 'role': ' ', 'img': m.img, 'lattes': m.lattes, 'bio': t('<p>Não há partida para quem é eterno.</p>', '<p>There is no departure for those who are eternal.</p>')}, 0) }}{% endfor %}</ul></div>{% endif %}
+</div></section>
+<section class="b curto forte"><div class="w d2 meio"><h2>{{ t('Quem está no laboratório hoje', 'Who is in the lab today') }}</h2><div class="acoes" style="justify-content:flex-end"><a class="bt p" href="{{ url_for('people.research_team') }}">{{ t('Ver a equipe', 'See the team') }} {{ ico() }}</a></div></div></section>
+{% include "components/_ficha.html" %}
 {% endblock %}

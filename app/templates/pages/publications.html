@@ -1,39 +1,11 @@
 {% extends "components/base.html" %}
-{% block title %}LAMEC - Publications{% endblock %}
-
+{% from "components/macros.html" import publicacao, anos %}
+{% block title %}LAMEC - {{ t('Publicações', 'Publications') }}{% endblock %}
+{% block desc %}{{ t('Artigos, trabalhos de congresso e pôsteres do LAMEC UFPI desde 2015, com busca, DOI e PDF.', 'Articles, conference papers and posters by LAMEC UFPI since 2015, with search, DOI and PDF.') }}{% endblock %}
 {% block content %}
-    <header class="page-header">
-        <h1>Publications</h1>
-    </header>
-
-    <main class="container" style="margin-top: 40px;">
-        {% from "components/macros.html" import render_article_card %}
-        
-        <h2 class="section-title">Journal Papers</h2>
-        <div class="article-list" id="journal-list">
-            {% for pub in journal_papers %}
-                {{ render_article_card(pub) }}
-            {% else %}
-                <div class="loading-state">Nenhuma publicação encontrada.</div>
-            {% endfor %}
-        </div>
-
-        <h2 class="section-title" style="margin-top: 60px;">Conference Papers</h2>
-        <div class="article-list" id="conference-list">
-            {% for pub in conference_papers %}
-                {{ render_article_card(pub) }}
-            {% else %}
-                <div class="loading-state">Nenhuma publicação encontrada.</div>
-            {% endfor %}
-        </div>
-
-	<h2 class="section-title" style="margin-top: 60px;">Conference Posters</h2>
-        <div class="article-list" id="posters-list">
-            {% for pub in conference_posters %}
-                {{ render_article_card(pub) }}
-            {% else %}
-                <div class="loading-state">Nenhuma publicação encontrada.</div>
-            {% endfor %}
-        </div>
-    </main>
+<section class="cb"><div class="w"><h1>{{ t('Publicações', 'Publications') }}</h1><p>{{ t('Artigos em periódicos, trabalhos de congresso e pôsteres do laboratório, com DOI e PDF.', 'Journal articles, conference papers and posters from the lab, with DOI and PDF.') }}</p></div></section>
+<section class="b curto claro"><div class="w" data-lista>{{ anos(por_ano) }}
+<div class="fi"><div class="opcoes" id="tp" role="group" aria-label="{{ t('Filtrar por tipo', 'Filter by type') }}">{% for v, r in [('', t('Todos', 'All')), (t('Periódico', 'Journal'), t('Periódicos', 'Journals')), (t('Congresso', 'Conference'), t('Congressos', 'Conferences')), (t('Pôster', 'Poster'), t('Pôsteres', 'Posters'))] %}<button type="button" data-v="{{ v }}" aria-pressed="{{ 'false' if v else 'true' }}">{{ r }}</button>{% endfor %}</div><span class="s" id="qt" aria-live="polite">{{ pubs|length }} {{ t('trabalhos', 'papers') }}</span></div>
+<label for="q" class="oculto">{{ t('Buscar por título ou autor', 'Search by title or author') }}</label><input class="bs" id="q" type="search" placeholder="{{ t('Buscar por título ou autor: Timoshenko, offshore, Labaki', 'Search by title or author: Timoshenko, offshore, Labaki') }}" autocomplete="off" style="margin-bottom:26px">
+<h2 class="oculto">{{ t('Lista de trabalhos', 'List of papers') }}</h2><ul class="ar" id="pl">{% for p in pubs %}{{ publicacao(p) }}{% endfor %}</ul></div></section>
 {% endblock %}

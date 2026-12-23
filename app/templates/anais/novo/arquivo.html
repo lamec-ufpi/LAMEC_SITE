@@ -1,0 +1,11 @@
+{% extends "anais/novo/layout.html" %}
+{% from "components/macros.html" import ico, foto, artigo %}
+{% block title %}Anais do SIMCOMPI - Arquivo{% endblock %}
+{% block proceedings_content %}
+<h1>Arquivo dos anais</h1>
+<div class="opcoes" data-ordem role="group" aria-label="Organizar o arquivo" style="flex-wrap:wrap;margin:26px 0 34px"><a class="bt" style="min-height:44px" href="#volumes">Volumes</a><a class="bt" style="min-height:44px" href="#author">Por autor</a><a class="bt" style="min-height:44px" href="#title">Por título</a><a class="bt" style="min-height:44px" href="#category">Por categoria</a></div>
+<p class="s" id="resumo-busca" aria-live="polite" style="margin-bottom:12px"></p>
+<div id="archive-results"><div class="vols">{% for v in proceedings_data.volumes %}<a href="{{ url_for('proceedings.volume', volume_id=v.id) }}" id="{{ v.id }}">{% if v.cover_img %}{{ foto(v.cover_img, 'Capa do volume de ' ~ v.year, sizes='(max-width:700px) 44vw, 400px') }}{% endif %}<h3>Vol. {{ v.id.split('_')[1] }}, {{ v.year }}</h3><p>{{ v.title }}</p></a>{% else %}<p>Nenhum volume disponível.</p>{% endfor %}</div></div>
+<template id="article-card-template">{{ artigo({'title': '', 'authors': '', 'abstract': '', 'keywords': ''}, True) }}</template>
+{% endblock %}
+{% block extra_js %}<script src="{{ url_for('static', filename='js/anais.js') }}{{ versao }}"></script>{% endblock %}

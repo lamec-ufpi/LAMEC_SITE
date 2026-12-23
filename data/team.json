@@ -16,7 +16,7 @@
       "name": "Clenilson Willames",
       "role": "Member",
       "img": "images/team/clenilson-willams.jpeg",
-      "lattes": "https://lattes.cnpq.br/6647122618998177"    
+      "lattes": "https://lattes.cnpq.br/6647122618998177"
     },
     {
       "name": "Natan Pereira",
@@ -34,7 +34,7 @@
       "name": "Luis (Calouro) Gustavo",
       "role": "Member",
       "img": "images/team/luiz-gustavo.jpeg",
-      "lattes": "https://lattes.cnpq.br/1535344358224533"    
+      "lattes": "https://lattes.cnpq.br/1535344358224533"
     },
     {
       "name": "Gabriel Garrett",
@@ -46,25 +46,25 @@
       "name": "Caio César",
       "role": "Member",
       "img": "images/team/caio-cesar.jpeg",
-      "lattes": "http://lattes.cnpq.br/2811703308468535"   
+      "lattes": "http://lattes.cnpq.br/2811703308468535"
     },
     {
       "name": "Luis (Ronaldo) Fernando",
       "role": "Member",
       "img": "images/team/ronaldo.jpeg",
-      "lattes": "https://lattes.cnpq.br/1314452223448195"   
+      "lattes": "https://lattes.cnpq.br/1314452223448195"
     },
     {
       "name": "Heitor Tavares",
       "role": "Member",
       "img": "images/team/heitor.jpeg",
-      "lattes": "http://lattes.cnpq.br/7186588658485939"   
+      "lattes": "http://lattes.cnpq.br/7186588658485939"
     },
     {
       "name": "Francisco Paulo (Paixão)",
       "role": "Member",
       "img": "images/team/paulinho.jpeg",
-      "lattes": "https://lattes.cnpq.br/0000000000000000"   
+      "lattes": "https://lattes.cnpq.br/0000000000000000"
     }
   ],
   "alumni": [
@@ -73,98 +73,166 @@
       "role": "TU Delft",
       "img": "images/team/alumni/ana_azevedo.jpg",
       "lattes": "https://lattes.cnpq.br/9951249526205379",
-      "bio": "<b>Current Position:</b> Ph.D. at Department of Maritime and Transport Technology, Delft University of Technology, Netherlands<br><br><b>Current Research Topic:</b> Design of a large-scale acoustic/elastic metamaterial for structural vibration control."
+      "bio": "<b>Current Position:</b> Ph.D. at Department of Maritime and Transport Technology, Delft University of Technology, Netherlands<br><br><b>Current Research Topic:</b> Design of a large-scale acoustic/elastic metamaterial for structural vibration control.",
+      "posicao": "Ph.D. no Departamento de Maritime and Transport Technology da Delft University of Technology, Países Baixos.",
+      "posicao_en": "PhD at Department of Maritime and Transport Technology, Delft University of Technology, Netherlands.",
+      "tema": "Projeto de um metamaterial acústico e elástico de grande escala para controle de vibração em estruturas.",
+      "tema_en": "Design of a large-scale acoustic/elastic metamaterial for structural vibration control.",
+      "cidade": "Delft"
     },
     {
       "name": "ALDEMAR PONTES DE SIQUEIRA NETO",
       "role": "UNICAMP",
       "img": "images/team/alumni/aldemar-siqueira.png",
       "lattes": "https://lattes.cnpq.br/6028170655837066",
-      "bio": "<b>Current Position:</b> Ph.D. student in Mechanical Engineering at the School of Mechanical Engineering of the University of Campinas.<br><br><b>Current Research Topic:</b> Topology optimization of buried structures"
+      "bio": "<b>Current Position:</b> Ph.D. student in Mechanical Engineering at the School of Mechanical Engineering of the University of Campinas.<br><br><b>Current Research Topic:</b> Topology optimization of buried structures",
+      "posicao": "Doutorando em Engenharia Mecânica na Faculdade de Engenharia Mecânica da Unicamp.",
+      "posicao_en": "PhD student in Mechanical Engineering at the School of Mechanical Engineering of the University of Campinas.",
+      "tema": "Otimização topológica de estruturas enterradas.",
+      "tema_en": "Topology optimization of buried structures.",
+      "cidade": "Campinas"
     },
     {
       "name": "ANDERSON SOARES DA COSTA AZEVÊDO",
       "role": "USP",
       "img": "images/team/alumni/anderson-soares.jpg",
       "lattes": "https://lattes.cnpq.br/6094128754683896",
-      "bio": "<b>Current Position:</b> Postdoctoral researcher at the Polytechnic School of the University of São Paulo (POLI-USP)<br><br><b>Current Research Topic:</b> Topology optimization in fluid flow and fluid-structure interaction problems."
+      "bio": "<b>Current Position:</b> Postdoctoral researcher at the Polytechnic School of the University of São Paulo (POLI-USP)<br><br><b>Current Research Topic:</b> Topology optimization in fluid flow and fluid-structure interaction problems.",
+      "posicao": "Pós-doutorando na Escola Politécnica da USP.",
+      "posicao_en": "Postdoctoral researcher at the Polytechnic School of the University of São Paulo (POLI-USP).",
+      "tema": "Otimização topológica em escoamentos e em interação fluido-estrutura.",
+      "tema_en": "Topology optimization in fluid flow and fluid-structure interaction problems.",
+      "cidade": "São Paulo"
     },
     {
       "name": "BRUNO RICARDO DE MELO CAVALCANTE",
       "role": "Politecnico di Bari",
       "img": "images/team/alumni/bruno_cavalcante.jpg",
       "lattes": "https://lattes.cnpq.br/7339036860988217",
-      "bio": "<b>Current Position:</b> Postdoctoral researcher at the Department of Mechanics, Mathematics, and Management (DMMM), Politecnico di Bari, Italy.<br><br><b>Current Research Topic:</b> Postdoctoral researcher at the Department of Mechanics, Mathematics, and Management (DMMM), Politecnico di Bari, Italy."
+      "bio": "<b>Current Position:</b> Postdoctoral researcher at the Department of Mechanics, Mathematics, and Management (DMMM), Politecnico di Bari, Italy.<br><br><b>Current Research Topic:</b> Postdoctoral researcher at the Department of Mechanics, Mathematics, and Management (DMMM), Politecnico di Bari, Italy.",
+      "posicao": "Pós-doutorando no Department of Mechanics, Mathematics and Management (DMMM) do Politecnico di Bari, Itália.",
+      "posicao_en": "Postdoctoral researcher at the Department of Mechanics, Mathematics, and Management (DMMM), Politecnico di Bari, Italy.",
+      "cidade": "Bari"
     },
     {
       "name": "DAVID ANDRADE SOARES CARNEIRO",
       "role": "KU Leuven",
       "img": "images/team/alumni/david-carneiro.jpg",
       "lattes": "https://lattes.cnpq.br/3371715889014722",
-      "bio": "<b>Current Position:</b> Ph.D. student at KU Leuven (Belgium), MSc from UNICAMP.<br><br><b>Current Research Topic:</b> Ground vibration attenuation by heavy surface structures."
+      "bio": "<b>Current Position:</b> Ph.D. student at KU Leuven (Belgium), MSc from UNICAMP.<br><br><b>Current Research Topic:</b> Ground vibration attenuation by heavy surface structures.",
+      "posicao": "Doutorando na KU Leuven, Bélgica. Mestre pela Unicamp.",
+      "posicao_en": "PhD student at KU Leuven (Belgium), MSc from UNICAMP.",
+      "tema": "Atenuação da vibração do solo por estruturas pesadas na superfície.",
+      "tema_en": "Ground vibration attenuation by heavy surface structures.",
+      "cidade": "Leuven"
     },
     {
       "name": "IAGO CAVALCANTE GERALDO",
       "role": "UNICAMP",
       "img": "images/team/alumni/iago-cavalcante.jpg",
       "lattes": "https://lattes.cnpq.br/2298476587779658",
-      "bio": "<b>Current Position:</b> Ph.D. student in Mechanical Engineering at the School of Mechanical Engineering of the Universit of Campinas.<br><br><b>Current Research Topic:</b> Currently working on 3D topology optimization in soil-structure interaction problems."
+      "bio": "<b>Current Position:</b> Ph.D. student in Mechanical Engineering at the School of Mechanical Engineering of the Universit of Campinas.<br><br><b>Current Research Topic:</b> Currently working on 3D topology optimization in soil-structure interaction problems.",
+      "posicao": "Doutorando em Engenharia Mecânica na Faculdade de Engenharia Mecânica da Unicamp.",
+      "posicao_en": "PhD student in Mechanical Engineering at the School of Mechanical Engineering of the University of Campinas.",
+      "tema": "Otimização topológica 3D em problemas de interação solo-estrutura.",
+      "tema_en": "Currently working on 3D topology optimization in soil-structure interaction problems.",
+      "cidade": "Campinas"
     },
     {
       "name": "KEALANÃ MOURA DE ARAÚJO",
       "role": "USP",
       "img": "images/team/alumni/kaelana-moura.jpg",
       "lattes": "https://lattes.cnpq.br/5226009662750354",
-      "bio": "<b>Current Position:</b> MSc in Mining and Petroleum Engineering at the Polytechnic School of the University of São Paulo (POLI-USP).<br><br><b>Current Research Topic:</b> Oil well/fluid interaction from the hydraulic fracturing technique."
+      "bio": "<b>Current Position:</b> MSc in Mining and Petroleum Engineering at the Polytechnic School of the University of São Paulo (POLI-USP).<br><br><b>Current Research Topic:</b> Oil well/fluid interaction from the hydraulic fracturing technique.",
+      "posicao": "Mestrado em Engenharia de Minas e Petróleo na Escola Politécnica da USP.",
+      "posicao_en": "MSc in Mining and Petroleum Engineering at the Polytechnic School of the University of São Paulo (POLI-USP).",
+      "tema": "Interação entre poço de petróleo e fluido na técnica de fraturamento hidráulico.",
+      "tema_en": "Oil well/fluid interaction from the hydraulic fracturing technique.",
+      "cidade": "São Paulo"
     },
     {
       "name": "LUCAS OLIVEIRA SIQUEIRA",
       "role": "USP",
       "img": "images/team/alumni/lucas-siqueira.jpeg",
       "lattes": "https://lattes.cnpq.br/6080651189096179",
-      "bio": "<b>Current Position:</b> Ph.D student in Mechanical Engineering at the Polytechnic School of the University of São Paulo - POLI USP. MSc in Aerospace Engineering by UFPE.<br><br><b>Current Research Topic:</b> Brazing of austenitic stainless steels using silver-based filler metals."
+      "bio": "<b>Current Position:</b> Ph.D student in Mechanical Engineering at the Polytechnic School of the University of São Paulo - POLI USP. MSc in Aerospace Engineering by UFPE.<br><br><b>Current Research Topic:</b> Brazing of austenitic stainless steels using silver-based filler metals.",
+      "posicao": "Doutorando em Engenharia Mecânica na Escola Politécnica da USP. Mestre em Engenharia Aeroespacial pela UFPE.",
+      "posicao_en": "PhD student in Mechanical Engineering at the Polytechnic School of the University of São Paulo - POLI USP. MSc in Aerospace Engineering by UFPE.",
+      "tema": "Brasagem de aços inoxidáveis austeníticos com metais de adição à base de prata.",
+      "tema_en": "Brazing of austenitic stainless steels using silver-based filler metals.",
+      "cidade": "São Paulo"
     },
     {
       "name": "RÔMULO LUZ CORTEZ",
       "role": "USP",
       "img": "images/team/alumni/romulo-cortez.jpg",
       "lattes": "https://lattes.cnpq.br/5123675321151394",
-      "bio": "<b>Current Position:</b> Ph.D in Mechanical Engineering at the Polytechnic School of the University of São Paulo - POLI USP.<br><br><b>Current Research Topic:</b> Topology optimization applied to multiphysics problems."
+      "bio": "<b>Current Position:</b> Ph.D in Mechanical Engineering at the Polytechnic School of the University of São Paulo - POLI USP.<br><br><b>Current Research Topic:</b> Topology optimization applied to multiphysics problems.",
+      "posicao": "Doutorado em Engenharia Mecânica na Escola Politécnica da USP.",
+      "posicao_en": "PhD in Mechanical Engineering at the Polytechnic School of the University of São Paulo - POLI USP.",
+      "tema": "Otimização topológica aplicada a problemas multifísicos.",
+      "tema_en": "Topology optimization applied to multiphysics problems.",
+      "cidade": "São Paulo"
     },
     {
       "name": "JOSÉ PEREIRA RAMOS JUNIOR",
       "role": "USP",
       "img": "images/team/alumni/jose_pereira.jpeg",
       "lattes": "https://lattes.cnpq.br/5617751176275363",
-      "bio": "<b>Current Position:</b> PhD. Student in the Department of Naval Architecture and Ocean Engineering (PNV) at the Polytechnic School of the University of São Paulo (POLI-USP).<br><br><b>Current Research Topic:</b> Topology optimization in fluid flow and structural problems."
+      "bio": "<b>Current Position:</b> PhD. Student in the Department of Naval Architecture and Ocean Engineering (PNV) at the Polytechnic School of the University of São Paulo (POLI-USP).<br><br><b>Current Research Topic:</b> Topology optimization in fluid flow and structural problems.",
+      "posicao": "Doutorando no Departamento de Engenharia Naval e Oceânica (PNV) da Escola Politécnica da USP.",
+      "posicao_en": "PhD Student in the Department of Naval Architecture and Ocean Engineering (PNV) at the Polytechnic School of the University of São Paulo (POLI-USP).",
+      "tema": "Otimização topológica em escoamentos e em estruturas.",
+      "tema_en": "Topology optimization in fluid flow and structural problems.",
+      "cidade": "São Paulo"
     },
     {
       "name": "JENARIO SOUZA DOS REIS JUNIOR",
       "role": "UNICAMP",
       "img": "images/team/alumni/jenario-junior.jpeg",
       "lattes": "https://lattes.cnpq.br/7775332265007392",
-      "bio": "<b>Current Position:</b> MSc. student in Mechanical Engineering at the School of Mechanical Engineering of the University of Campinas.<br><br><b>Current Research Topic:</b> Topology optimization in problems including interface and contact objective functions."
+      "bio": "<b>Current Position:</b> MSc. student in Mechanical Engineering at the School of Mechanical Engineering of the University of Campinas.<br><br><b>Current Research Topic:</b> Topology optimization in problems including interface and contact objective functions.",
+      "posicao": "Mestrando em Engenharia Mecânica na Faculdade de Engenharia Mecânica da Unicamp.",
+      "posicao_en": "MSc student in Mechanical Engineering at the School of Mechanical Engineering of the University of Campinas.",
+      "tema": "Otimização topológica com funções objetivo de interface e contato.",
+      "tema_en": "Topology optimization in problems including interface and contact objective functions.",
+      "cidade": "Campinas"
     },
     {
       "name": "ISADORA RODRIGUES DE SOUZA",
       "role": "UNICAMP",
       "img": "images/team/alumni/isadora-rodrigues.jpeg",
       "lattes": "https://lattes.cnpq.br/2300935877879392",
-      "bio": "<b>Current Position:</b> MSc. student in Mechanical Engineering at the School of Mechanical Engineering of the University of Campinas.<br><br><b>Current Research Topic:</b> Seismic metamaterials for ground vibration attenuation."
+      "bio": "<b>Current Position:</b> MSc. student in Mechanical Engineering at the School of Mechanical Engineering of the University of Campinas.<br><br><b>Current Research Topic:</b> Seismic metamaterials for ground vibration attenuation.",
+      "posicao": "Mestranda em Engenharia Mecânica na Faculdade de Engenharia Mecânica da Unicamp.",
+      "posicao_en": "MSc student in Mechanical Engineering at the School of Mechanical Engineering of the University of Campinas.",
+      "tema": "Metamateriais sísmicos para atenuar vibração do solo.",
+      "tema_en": "Seismic metamaterials for ground vibration attenuation.",
+      "cidade": "Campinas"
     },
     {
       "name": "DÁRIO CARVALHO VIVEIROS",
       "role": "UNICAMP",
       "img": "images/team/alumni/dario-viveiros.jpg",
       "lattes": "https://lattes.cnpq.br/1999769284850412",
-      "bio": "<b>Current Position:</b> MSc. student in Mechanical Engineering at the School of Mechanical Engineering of the University of Campinas.<br><br><b>Current Research Topic:</b> Dynamics of railway vehicles and railway components."
+      "bio": "<b>Current Position:</b> MSc. student in Mechanical Engineering at the School of Mechanical Engineering of the University of Campinas.<br><br><b>Current Research Topic:</b> Dynamics of railway vehicles and railway components.",
+      "posicao": "Mestrando em Engenharia Mecânica na Faculdade de Engenharia Mecânica da Unicamp.",
+      "posicao_en": "MSc student in Mechanical Engineering at the School of Mechanical Engineering of the University of Campinas.",
+      "tema": "Dinâmica de veículos e componentes ferroviários.",
+      "tema_en": "Dynamics of railway vehicles and railway components.",
+      "cidade": "Campinas"
     },
     {
       "name": "DAVI KAUÊ DE SOUSA GOMES",
       "role": "USP",
       "img": "images/team/alumni/davi-kaue.jpg",
       "lattes": "https://lattes.cnpq.br/1999769284850412",
-      "bio": "<b>Current Position:</b> MSc. student at Polytechnic School USP. <br><br><b>Current Research Topic:</b> Topology optimization, Wire arc additive manufacturing."
+      "bio": "<b>Current Position:</b> MSc. student at Polytechnic School USP. <br><br><b>Current Research Topic:</b> Topology optimization, Wire arc additive manufacturing.",
+      "posicao": "Mestrando na Escola Politécnica da USP.",
+      "posicao_en": "MSc student at Polytechnic School USP.",
+      "tema": "Otimização topológica e manufatura aditiva por arco e arame.",
+      "tema_en": "Topology optimization, Wire arc additive manufacturing.",
+      "cidade": "São Paulo"
     }
   ],
   "professional_career": [
@@ -173,14 +241,20 @@
       "role": "Heineken Company",
       "img": "images/team/alumni/brendon-abreu.jpg",
       "lattes": "https://www.linkedin.com/in/brendon-menezes-de-abreu-440117a7/",
-      "bio": "<b>Current Position:</b> Maintenance Engineer<br><br><b>Working Area:</b> Development and analysis of Projects such as 3D Printer, Automation and Instrumentation, and Control and Quality of Beer Production."
+      "bio": "<b>Current Position:</b> Maintenance Engineer<br><br><b>Working Area:</b> Development and analysis of Projects such as 3D Printer, Automation and Instrumentation, and Control and Quality of Beer Production.",
+      "posicao": "Engenheiro de manutenção na Heineken.",
+      "posicao_en": "Maintenance Engineer at Heineken.",
+      "tema": "Projetos de impressão 3D, automação e instrumentação, e controle de qualidade na produção de cerveja.",
+      "tema_en": "3D printing projects, automation and instrumentation, and quality control in beer production."
     },
     {
       "name": "L'HAUÃ BARBOSA PEREIRA DE MIRANDA",
       "role": "Codevasf",
       "img": "images/team/alumni/lhaua-barbosa.jpg",
       "lattes": "https://www.linkedin.com/in/l-hauã-miranda-b748b3115/",
-      "bio": "<b>Current Position:</b> Regional Development Analyst at Codevasf.<br><br>MSc. in Mechanical Engineering by UNICAMP, and graduated in Mechanical Engineering by UFPI."
+      "bio": "<b>Current Position:</b> Regional Development Analyst at Codevasf.<br><br>MSc. in Mechanical Engineering by UNICAMP, and graduated in Mechanical Engineering by UFPI.",
+      "posicao": "Analista em desenvolvimento regional na Codevasf. Mestre em Engenharia Mecânica pela Unicamp e graduado pela UFPI.",
+      "posicao_en": "Regional Development Analyst at Codevasf. MSc in Mechanical Engineering from UNICAMP and degree from UFPI."
     }
   ],
   "in_memoriam": [

@@ -1,0 +1,8 @@
+{% extends "anais/novo/layout.html" %}
+{% from "components/macros.html" import render_committee_table %}
+{% block title %}Anais do SIMCOMPI - Expediente e corpo editorial{% endblock %}
+{% block proceedings_content %}
+<h1>Expediente e corpo editorial</h1>
+<div class="gp" style="border:0"><h2>Editora-chefe</h2><dl class="t"><div><dt>Responsável</dt><dd>Simone dos Santos Hoefel</dd></div><div><dt>Título</dt><dd>Anais do Simpósio de Modelagem Computacional em Ciência e Tecnologia do Piauí (SIMCOMPI)</dd></div><div><dt>ISSN</dt><dd>3086-7940</dd></div><div><dt>Periodicidade</dt><dd>Bienal</dd></div><div><dt>Idiomas aceitos</dt><dd>Português, Inglês</dd></div><div><dt>Endereço</dt><dd>Laboratório de Métodos de Modelagem Computacional<br>Universidade Federal do Piauí (UFPI)<br>Campus Universitário Ministro Petrônio Portella<br>Ininga, Teresina - PI, 64049-550. Brasil.</dd></div><div><dt>E-mail</dt><dd><a href="mailto:simone.santos@ufpi.edu.br">simone.santos@ufpi.edu.br</a></dd></div></dl></div>
+<div class="gp"><h2>Conselho editorial</h2><div>{{ render_committee_table(committees.organizing) }}</div></div><div class="gp"><h2>Comissão científica</h2><div>{{ render_committee_table(committees.scientific) }}</div></div>
+{% endblock %}

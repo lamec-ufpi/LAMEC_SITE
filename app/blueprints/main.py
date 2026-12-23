@@ -1,28 +1,48 @@
 from flask import Blueprint, render_template, jsonify
-from ..data.loader import load_bull_racing, load_publications, load_proceedings_all
+from ..data.loader import load_team, load_alumni, load_professional, load_research_lines, load_bull_racing, load_publications, load_proceedings_all
 from flask import Response
+from ..idioma import rota, t
+import re
 
 bp = Blueprint('main', __name__)
 
-@bp.route('/')
-def index(): return render_template('pages/index.html')
+TIPOS = (('journal_papers', 'Periódico', 'Journal'), ('conference_papers', 'Congresso', 'Conference'), ('conference_posters', 'Pôster', 'Poster'))
 
-@bp.route('/about/')
-def about(): return render_template('pages/about.html')
+def lista_publicacoes():
+    """Junta as três listas e lê o ano no nome do PDF (autor-autor-ANO-titulo.pdf)."""
+    data, itens = load_publications(), []
+    for chave, *tipo in TIPOS:
+        for p in data.get(chave, []):
+            ano = re.search(r'-((?:19|20)\d\d)-', p.get('pdf_link') or '')
+            itens.append({**p, 'tipo': t(*tipo), 'ano': int(ano[1]) if ano else 0, 'doi': (p.get('doi') or '').strip()})
+    itens.sort(key=lambda p: -p['ano'])
+    anos = [p['ano'] for p in itens if p['ano']]
+    por_ano = [(a, anos.count(a)) for a in range(min(anos), max(anos) + 1)] if anos else []
+    return itens, por_ano
 
-@bp.route('/publications/')
+def linhas_de_pesquisa(itens):
+    """Junta cada linha de data/research_lines.json com as publicações marcadas com "linha": "<id>"."""
+    na_linha = lambda p, i: i in (p['linha'] if isinstance(p.get('linha'), list) else [p.get('linha')])
+    return [{**l, 'trabalhos': [p for p in itens if na_linha(p, l['id'])]} for l in load_research_lines()]
+
+@rota(bp, '/')
+def index():
+    itens, por_ano = lista_publicacoes()
+    return render_template('pages/index.html', pubs=itens, por_ano=por_ano, linhas=linhas_de_pesquisa(itens), pessoas=load_alumni() + load_professional() + load_team())
+
+@rota(bp, '/about/')
+def about(): return render_template('pages/about.html', linhas=linhas_de_pesquisa(lista_publicacoes()[0]))
+
+@rota(bp, '/publications/')
 def publications():
-    data = load_publications()
-    return render_template('pages/publications.html',
-                           journal_papers=data.get('journal_papers', []),
-                           conference_papers=data.get('conference_papers', []),
-                           conference_posters=data.get('conference_posters', []))
+    itens, por_ano = lista_publicacoes()
+    return render_template('pages/publications.html', pubs=itens, por_ano=por_ano)
 
-@bp.route('/extension/bull-racing/')
+@rota(bp, '/extension/bull-racing/')
 def bull_racing(): 
     return render_template('extension/bull_racing.html', bull=load_bull_racing())
 
-@bp.route('/extension/faisca/')
+@rota(bp, '/extension/faisca/')
 def faisca(): 
     return render_template('extension/faisca.html')
 
@@ -45,12 +65,15 @@ def sitemap():
         {'loc': '/research-team/', 'changefreq': 'monthly', 'priority': '0.8'},
         {'loc': '/alumni/', 'changefreq': 'yearly', 'priority': '0.6'},
         {'loc': '/extension/bull-racing/', 'changefreq': 'monthly', 'priority': '0.8'},
+        {'loc': '/extension/faisca/', 'changefreq': 'monthly', 'priority': '0.8'},
         {'loc': '/simcompi/', 'changefreq': 'weekly', 'priority': '0.9'},
         {'loc': '/simcompi/submissions/', 'changefreq': 'weekly', 'priority': '0.8'},
         {'loc': '/simcompi/proceedings/', 'changefreq': 'monthly', 'priority': '0.8'},
         {'loc': '/simcompi/proceedings/arquivo/', 'changefreq': 'weekly', 'priority': '0.9'},
     ]
     
+    pages += [{**p, 'loc': p['loc'] + 'en/'} for p in pages if 'proceedings' not in p['loc']]
+
     # Injetando dinamicamente os volumes no Sitemap
     from ..data.loader import load_proceedings_all
     all_vols = load_proceedings_all().get("volumes", [])

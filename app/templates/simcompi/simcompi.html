@@ -1,45 +1,14 @@
-{% extends "components/base.html" %}
-{% block title %}LAMEC - SIMCOMPI{% endblock %}
-
+{% extends "simcompi/_base.html" %}
+{% from "components/macros.html" import ico, foto, data_simcompi, contagem %}
+{% block title %}SIMCOMPI - {{ event.edition }} {{ t('Simpósio de Modelagem Computacional em Ciência e Tecnologia do Piauí', 'Symposium on Computational Modeling in Science and Technology of Piauí') }}{% endblock %}
 {% block content %}
-    {% include "components/_event_hero.html" %}
-
-    <section class="simcompi-intro">
-        <p>A terceira edição do <strong>SIMCOMPI</strong> será realizada de <strong>{{ event.dates_label }}</strong>, no <strong>Auditório do Centro de Tecnologia da Universidade Federal do Piauí</strong>. O SIMCOMPI é um evento nacional organizado pelo LAMEC que reúne especialistas para discutir avanços e desafios relacionados à aplicação de modelos computacionais.</p>
-        <br>
-        <p>Em sua terceira edição, o simpósio destaca a integração entre universidade e indústria, oferecendo um espaço dedicado a aproximar a pesquisa científica dos desafios reais do setor industrial. Esperamos por você!</p>
-        
-        <div class="subscribe-btn-container">
-            <a href="https://www.even3.com.br/iii-simcompi-687611" class="btn btn-primary" target="_blank" rel="noopener">INSCREVA-SE AGORA</a>
-        </div>
-    </section>
-
-    <div style="width: 100%; max-width: 1200px; margin: 40px auto; padding: 0 20px;">
-        <div id="even3-widget-speaker" style="height: auto"></div>
-        <script src="https://www.even3.com.br/widget/js?e={{ event.even3_slug }}&t=speaker&lang=pt"></script>
-    </div>
-
-    <!-- <div style="width: 100%; max-width: 1200px; margin: 40px auto; text-align: center; padding: 0 20px;">
-        <iframe src="https://instagram.com/simcompi/embed" width="100%" height="700px" style="border: none; max-width: 1200px; display: inline-block;" title="Convidados do Evento"></iframe>
-    </div> -->
-    
-    <section class="logos-wrapper">
-        <h3>Organizadores</h3>
-        <div class="logos-container">
-            <img src="{{ url_for('static', filename='images/brand/lamec-logo.png') }}" alt="LAMEC">
-            <img src="{{ url_for('static', filename='images/brand/crea-logo.jpg') }}" alt="CREA PI">
-        </div>
-
-        <h3>Parceiros institucionais</h3>
-        <div class="logos-container">
-            <img src="{{ url_for('static', filename='images/brand/prh-59-logo.jpg') }}" alt="PRHANP">
-            <img src="{{ url_for('static', filename='images/brand/ufpi-logo.png') }}" alt="Brasão da UFPI">
-        </div>
-
-        <h3>Patrocinadores</h3>
-        <div class="logos-container">
-            <img src="{{ url_for('static', filename='images/brand/fapepi-logo.png') }}" alt="FAPEPI">
-            <img src="{{ url_for('static', filename='images/brand/vida-verde-logo.png') }}" alt="Vida Verde">
-        </div>
-    </section>
+<section class="cz"><span class="fem" aria-hidden="true"></span><div class="mo"><canvas data-contornos aria-hidden="true"></canvas><div class="g"><div><p class="tema">{{ t('Universidade e indústria: pesquisa aplicada e inovação. Um espaço para aproximar ciência, engenharia e desafios reais da indústria.', 'University and industry: applied research and innovation. A place to bring science, engineering and real industrial challenges together.') }}</p><h1 class="oculto">{{ event.edition }} SIMCOMPI</h1>{{ foto('images/simcompi/simcompi_3/logo-horizonta-iii-simcompi.png', t('SIMCOMPI, III Simpósio de Modelagem Computacional em Ciência e Tecnologia do Piauí', 'SIMCOMPI, third Symposium on Computational Modeling in Science and Technology of Piauí'), 'lgs', '(max-width:860px) 88vw, 760px', False) }}<div class="acoes"><a class="bt p" href="https://www.even3.com.br/{{ event.even3_slug }}">{{ t('Inscreva-se', 'Register') }} {{ ico() }}</a><a class="bt" href="{{ url_for('proceedings.submissions') }}">{{ t('Submissões', 'Submissions') }} {{ ico() }}</a></div></div>{{ data_simcompi(event) }}</div></div></section>
+<div class="rio">{{ foto('images/backgrounds/rio-poty-fundo-banner-iii-simcompi.jpg', t('Ponte Estaiada e canoa no rio Poti, em Teresina, ao pôr do sol', 'Cable-stayed bridge and canoe on the Poti river in Teresina at sunset')) }}<div class="w"><p>{{ event.dates_label }}<br>{{ event.venue }}</p>{{ contagem(event) }}</div></div>
+<section class="b claro"><div class="w d2"><h2>{{ t('Três dias para juntar pesquisa e indústria', 'Three days to bring research and industry together') }}</h2><div class="texto p18"><p>{{ t('A terceira edição do SIMCOMPI será realizada de', 'The third edition of SIMCOMPI takes place on') }} {{ event.dates_label }}, {{ t('no Auditório do Centro de Tecnologia da Universidade Federal do Piauí. É um evento nacional, organizado pelo LAMEC, que reúne especialistas para discutir avanços e desafios na aplicação de modelos computacionais.', 'in the Technology Center Auditorium of the Federal University of Piauí. It is a national event organized by LAMEC that brings specialists together to discuss advances and challenges in applying computational models.') }}</p><p>{{ t('Nesta edição, o simpósio destaca a integração entre universidade e indústria e abre espaço para aproximar a pesquisa científica dos desafios reais do setor industrial.', 'This edition highlights the integration between university and industry and makes room to bring scientific research closer to real industrial challenges.') }}</p></div></div>
+<div class="w" style="margin-top:clamp(30px,4vw,60px)"><div id="even3-widget-speaker"></div><script src="https://www.even3.com.br/widget/js?e={{ event.even3_slug }}&t=speaker&lang={{ t('pt', 'en') }}" async></script></div></section>
+<section class="b fundo2"><div class="w"><div class="ca"><h2>{{ t('Edições anteriores', 'Past editions') }}</h2><p class="s">{{ t('O SIMCOMPI nasceu em 2019 e voltou em 2025. Os trabalhos estão reunidos nos anais.', 'SIMCOMPI started in 2019 and returned in 2025. The papers are collected in the proceedings.') }}</p></div><div class="d2">
+<a href="{{ url_for('proceedings.ii_simcompi') }}" style="text-decoration:none">{{ foto('images/simcompi/simcompi_2/slide/professores-e-organizacao-no-encerramento.png', t('Professores e organização no palco no encerramento do II SIMCOMPI', 'Professors and organizers on stage at the closing of the second SIMCOMPI'), sizes='(max-width:800px) 92vw, 620px', prop='style="aspect-ratio:3/2;object-fit:cover;width:100%"') }}<h3 style="margin-top:18px">II SIMCOMPI</h3><p class="s">{{ t('14 a 17 de abril de 2025', 'April 14 to 17, 2025') }}</p></a>
+<a href="{{ url_for('proceedings.i_simcompi') }}" style="text-decoration:none">{{ foto('images/simcompi/simcompi_1/slide/mesa-de-honra-do-i-simcompi.jpg', t('Mesa de honra do I SIMCOMPI', 'Opening panel of the first SIMCOMPI'), sizes='(max-width:800px) 92vw, 620px', prop='style="aspect-ratio:3/2;object-fit:cover;width:100%"') }}<h3 style="margin-top:18px">I SIMCOMPI</h3><p class="s">{{ t('15 a 18 de abril de 2019', 'April 15 to 18, 2019') }}</p></a></div>
+<div class="acoes" style="margin-top:34px"><a class="bt" href="{{ url_for('proceedings.proceedings_index') }}">{{ t('Abrir os anais', 'Open the proceedings') }} {{ ico() }}</a></div></div></section>
+<section class="b curto claro"><div class="w lgb"><div><h3>{{ t('Organizadores', 'Organizers') }}</h3><div><img src="{{ url_for('static', filename='images/brand/lamec/lamec-logo-cor.svg') }}" alt="LAMEC" loading="lazy" style="height:72px">{{ foto('images/brand/crea-logo.jpg', 'CREA-PI', sizes='140px') }}</div></div><div><h3>{{ t('Parceiros institucionais', 'Institutional partners') }}</h3><div>{{ foto('images/brand/prh-59-logo.jpg', 'PRH-ANP 59/UFPI', sizes='160px') }}{{ foto('images/brand/ufpi-logo.png', t('Brasão da UFPI', 'UFPI coat of arms'), sizes='120px') }}</div></div><div><h3>{{ t('Patrocinadores', 'Sponsors') }}</h3><div>{{ foto('images/brand/fapepi-logo.png', 'FAPEPI', sizes='100px') }}{{ foto('images/brand/vida-verde-logo.png', 'Vida Verde Floricultura', sizes='180px') }}</div></div></div></section>
 {% endblock %}

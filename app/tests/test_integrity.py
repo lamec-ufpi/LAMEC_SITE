@@ -74,6 +74,49 @@ def test_static_files_exist_in_proceedings():
 
     assert not erros, "\n".join(erros)
 
+def test_linhas_de_pesquisa():
+    """Garante que cada publicação aponta para uma linha que existe e que cada simulação tem arquivo."""
+    sys.path.insert(0, str(BASE_DIR))
+    from app.data.loader import load_research_lines, load_publications
+    linhas = load_research_lines()
+    ids = {l["id"] for l in linhas}
+    assert len(ids) == len(linhas), "Há linhas de pesquisa com o mesmo id em data/research_lines.json"
+    for l in linhas:
+        assert l.get("nome") and l.get("descricao"), f"Linha sem texto: {l['id']}"
+        assert (STATIC_DIR / "js" / "sim" / f"{l['simulacao']}.js").exists(), f"Simulação não encontrada: {l['simulacao']}"
+    for lista in load_publications().values():
+        for p in lista:
+            marca = p.get("linha") or []
+            for m in ([marca] if isinstance(marca, str) else marca):
+                assert m in ids, f'"linha": "{m}" não existe em data/research_lines.json ({p["title"]})'
+
+@pytest.mark.parametrize("visual", ["original", "novo"])
+def test_anais_abrem_nos_dois_visuais(visual):
+    """Os dois visuais dos anais precisam continuar funcionando, para a troca ser só uma linha no config."""
+    sys.path.insert(0, str(BASE_DIR))
+    from app import create_app
+    from app.data.loader import load_proceedings_all
+    app = create_app()
+    app.config["ANAIS_VISUAL"] = visual
+    c, raiz = app.test_client(), "/simcompi/proceedings/"
+    for pag in ["", "apresentacao/", "expediente/", "normas/", "contato/", "arquivo/"] + [f"volume/{v['id']}/" for v in load_proceedings_all()["volumes"]]:
+        assert c.get(raiz + pag).status_code == 200, f"{pag} não abriu no visual {visual}"
+
+def test_ingles_no_fim_do_endereco():
+    """Toda página do site tem versão em inglês com /en/ no fim; os anais ficam só no endereço original."""
+    sys.path.insert(0, str(BASE_DIR))
+    from app import create_app
+    from app.idioma import paginas_em_ingles
+    app = create_app()
+    c = app.test_client()
+    paginas = [r.rule for r in app.url_map.iter_rules() if r.endpoint in paginas_em_ingles(app) and "<" not in r.rule]
+    assert "/" in paginas and "/simcompi/" in paginas
+    for p in paginas:
+        pt, en = c.get(p), c.get(p + "en/")
+        assert pt.status_code == 200 and en.status_code == 200, f"{p} não abriu nos dois idiomas"
+        assert '<html lang="pt-BR">' in pt.text and '<html lang="en">' in en.text, p
+    assert c.get("/simcompi/proceedings/en/").status_code == 404
+
 if __name__ == "__main__":
     print("Iniciando suíte de testes de integridade...")
     exit_code = pytest.main(["-v", __file__])

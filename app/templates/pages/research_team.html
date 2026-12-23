@@ -1,58 +1,11 @@
 {% extends "components/base.html" %}
-{% block title %}LAMEC - Research Team{% endblock %}
-
+{% from "components/macros.html" import ico, foto, pessoa %}
+{% block title %}LAMEC - {{ t('Equipe', 'Team') }}{% endblock %}
+{% block desc %}{{ t('Quem faz o LAMEC da UFPI: a coordenadora Simone dos Santos Hoefel e os estudantes do laboratório.', 'The people of LAMEC at UFPI: head Simone dos Santos Hoefel and the students in the lab.') }}{% endblock %}
 {% block content %}
-    <header class="page-header">
-        <h1>Research Team</h1>
-    </header>
-
-    <main class="container" style="margin-top: 40px;">
-        <section class="head-section modal-trigger" 
-                 data-name="Simone dos Santos Hoefel, PhD." 
-                 data-role="Laboratory Head"
-                 data-img="{{ url_for('static', filename='images/team/simone_dona.jpg') }}"
-                 data-lattes="https://lattes.cnpq.br/1096142351022318"
-                 data-bio="Professor at the Federal University of Piauí and founder of the Laboratory of Computational Modeling Methods (LAMEC). She conducts research projects and activities related to the use of numerical methods, particularly in solid mechanics, structures, soils, fluid-structure interaction, vibration and optimization.">
-            
-            <div class="head-img" data-background-image="url('{{ url_for('static', filename='images/team/simone_dona.jpg') }}')"></div>
-            <div class="head-info">
-                <div class="head-title">Laboratory Head</div>
-                <h2 style="border:none; margin-bottom: 20px;">Simone dos Santos Hoefel, PhD.</h2>
-                <p>Bachelor’s degree in Civil Engineering, master in Numerical Methods in Engineering, and Ph.D. in Mechanical Engineering. She is currently a professor at the Federal University of Piauí and the founder of LAMEC...</p>
-            </div>
-        </section>
-
-        <section class="team-grid">
-            {% for member in team %}
-            <div class="member-card modal-trigger" 
-                data-name="{{ member.name }}" 
-                data-role="{{ member.role }}"
-                data-img="{{ url_for('static', filename=member.img) }}"
-                data-lattes="{{ member.lattes }}"
-                data-bio="{{ member.bio | default('', true) }}">
-                
-                <div class="member-photo" style="background-image: url('{{ url_for('static', filename=member.img) }}')"></div>
-                <div class="member-name-banner">{{ member.name | upper }}</div>
-            </div>
-            {% endfor %}
-        </section>
-    </main>
-
-    <!-- Modal Pessoas -->
-    <div class="modal-overlay" id="teamModal">
-        <div class="modal-content">
-            <button class="close-btn" id="closeModal">&times;</button>
-            <div class="modal-body">
-                <div class="modal-img-container" id="modalImg"></div>
-                <div class="modal-text">
-                    <h3 id="modalName">Researcher Name</h3>
-                    <div class="modal-role" id="modalRole">Function</div>
-                    <div class="modal-bio" id="modalBio"></div>
-                    <a target="_blank" class="btn btn-primary" id="modalLattes">
-                        <i class="fa-solid fa-link"></i> CV Lattes
-                    </a>
-                </div>
-            </div>
-        </div>
-    </div>
+<section class="cb"><div class="w d2 meio"><h1>{{ t('Quem faz o LAMEC', 'The people of LAMEC') }}</h1><div class="acoes" style="justify-content:flex-end"><a class="bt" href="{{ url_for('people.alumni') }}">{{ t('Ver egressos', 'See alumni') }} {{ ico() }}</a></div></div></section>
+<section class="b curto claro"><div class="w co1"><span class="rt" style="--c1:#279AA0;--c2:#D3C846">{{ foto('images/team/simone_dona.jpg', t('Retrato de Simone dos Santos Hoefel', 'Portrait of Simone dos Santos Hoefel'), sizes='(max-width:760px) 92vw, 540px', lazy=False) }}</span><div><h2>Simone dos Santos Hoefel</h2><p class="p18" style="margin:8px 0 18px;color:var(--link);font-weight:600">{{ t('Coordenadora e fundadora', 'Head and founder of the lab') }}</p><p class="p18">{{ t('Professora da Universidade Federal do Piauí. Formada em Engenharia Civil, mestre em Métodos Numéricos em Engenharia e doutora em Engenharia Mecânica.', 'Professor at the Federal University of Piauí. Degree in Civil Engineering, MSc in Numerical Methods in Engineering and PhD in Mechanical Engineering.') }}</p><p class="p18" style="margin:14px 0 24px">{{ t('Conduz projetos com métodos numéricos em mecânica dos sólidos, estruturas, solos, interação fluido-estrutura, vibrações e otimização.', 'She leads projects using numerical methods in solid mechanics, structures, soils, fluid-structure interaction, vibration and optimization.') }}</p><a class="lk" href="https://lattes.cnpq.br/1096142351022318">{{ t('Currículo Lattes', 'Lattes CV') }} {{ ico() }}</a></div></div></section>
+<section class="b claro" style="padding-top:0"><div class="w"><h2 style="margin-bottom:34px">{{ t('Estudantes no laboratório', 'Students in the lab') }}</h2><ul class="pes">{% for m in team %}{{ pessoa(m, loop.index0, t('Membro', 'Member')) }}{% endfor %}</ul></div></section>
+<section class="b forte"><div class="w d2 meio"><h2>{{ t('Falta você nesta página?', 'Should you be on this page?') }}</h2><div><p class="p18">{{ t('Não olhamos o IRA. Se você tem curiosidade e disposição para insistir em problemas difíceis, escreva para a gente.', 'We do not look at grades. If you are curious and willing to stick with hard problems, write to us.') }}</p><div class="acoes" style="margin-top:22px"><a class="bt p" href="{{ url_for('main.about') }}#admissao">{{ t('Como entrar', 'How to join') }} {{ ico() }}</a></div></div></div></section>
+{% include "components/_ficha.html" %}
 {% endblock %}
